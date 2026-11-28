@@ -1,0 +1,52 @@
+﻿archivo,variable,unidad_o_formato,descripcion
+cmt_mensuales_largo.csv,fecha_fin_mes,AAAA-MM-DD,Cierre calendario usado como índice mensual
+cmt_mensuales_largo.csv,fecha_observacion,AAAA-MM-DD,Última observación diaria no faltante de la serie dentro del mes
+cmt_mensuales_largo.csv,serie,Código FRED,Identificador DGS de la tasa original
+cmt_mensuales_largo.csv,madurez,1m a 30y,Etiqueta del plazo de la tasa CMT
+cmt_mensuales_largo.csv,madurez_anios,años,Madurez expresada en años; 1 mes = 1/12
+cmt_mensuales_largo.csv,tasa_pct,porcentaje anual,"CMT tal como se publica, sin dividir por 100"
+svenpy_largo.csv,fecha_fin_mes,AAAA-MM-DD,Mes de comparación solicitado
+svenpy_largo.csv,fecha_observacion,AAAA-MM-DD,Último día del mes con 30 tasas par completas
+svenpy_largo.csv,serie,SVENPY01 a SVENPY30,Identificador de la tasa par Svensson
+svenpy_largo.csv,madurez_anios,años,Madurez entera de 1 a 30 años
+svenpy_largo.csv,tasa_par_pct,porcentaje anual,"Rendimiento par, convención coupon-equivalent de la fuente"
+uno_E_uf_dolar_mensual.csv,fecha_fin_mes,AAAA-MM-DD,31/12/2025 y cierres enero-septiembre 2026
+uno_E_uf_dolar_mensual.csv,valor_cuota_clp,CLP/cuota,"Valor cuota de AFP Uno, Fondo E"
+uno_E_uf_dolar_mensual.csv,patrimonio_clp,CLP,"Patrimonio de AFP Uno, Fondo E"
+uno_E_uf_dolar_mensual.csv,uf_clp,CLP/UF,UF publicada por la SP para la fecha
+uno_E_uf_dolar_mensual.csv,usd_clp_sp,CLP/USD,Dólar publicado por la SP para la fecha
+uno_E_uf_dolar_mensual.csv,ivp_clp,CLP/IVP,"Índice de valor promedio; auxiliar publicado, no requerido por el enunciado"
+siid_totales_subyacente.csv,total_mm_usd,millones USD,Total de derivados vigentes de fondos de pensiones
+siid_totales_subyacente.csv,tipo_cambio_mm_usd,millones USD,Derivados de tipo de cambio; categoría principal
+siid_totales_subyacente.csv,inflacion_uf_clp_mm_usd,millones USD,Derivados de inflación UF-CLP; categoría principal
+siid_totales_subyacente.csv,tasa_interes_mm_usd,millones USD,Derivados de tasas de interés; categoría principal
+siid_totales_subyacente.csv,swap_camara_mm_usd,millones USD,Subcategoría de tasas: swaps promedio cámara
+siid_totales_subyacente.csv,swap_extranjera_mm_usd,millones USD,Subcategoría de tasas: swaps de tasas extranjeras
+siid_swaps_extranjeros.csv,compra_variable_mm_usd,millones USD,COM de SIID; equivale a venta de tasa fija
+siid_swaps_extranjeros.csv,venta_variable_mm_usd,millones USD,VTA de SIID; equivale a compra de tasa fija
+siid_swaps_extranjeros.csv,compra_fija_usd,USD,Venta variable multiplicada por 1.000.000
+siid_swaps_extranjeros.csv,venta_fija_usd,USD,Compra variable multiplicada por 1.000.000
+siid_swaps_extranjeros.csv,neto_compra_fija_usd,USD,Compra fija menos venta fija; opuesto del neto variable
+siid_swaps_extranjeros.csv,total_mm_usd,millones USD,Nocional bruto vigente; compras variables más ventas variables
+uno_E_swaps_SOFR_observados.csv,fecha_cartera,AAAA-MM-DD,Fecha exacta observada en el CSV de cartera
+uno_E_swaps_SOFR_observados.csv,fecha_fin_mes,AAAA-MM-DD,Cierre calendario del mes de cartera
+uno_E_swaps_SOFR_observados.csv,nemotecnico_del_instrumento,texto original,"Código de contraparte, moneda, vencimiento e inicio"
+uno_E_swaps_SOFR_observados.csv,contraparte_reportada,texto original sin espacios extremos,Nombre del emisor reportado; no consolida cambios de nombre
+uno_E_swaps_SOFR_observados.csv,sentido_fija,compra_fija / venta_fija,Compra fija: recibe fijo y paga SOFR; venta fija: paga fijo y recibe SOFR
+uno_E_swaps_SOFR_observados.csv,nocional_usd,USD,Unidades del contrato; sin convertir desde inversión o precio
+uno_E_swaps_SOFR_observados.csv,tasa_fija_pct,porcentaje,Tasa fija contractual extraída del descriptor FIJAUS$
+uno_E_swaps_SOFR_observados.csv,tasa_fija_decimal,decimal,Tasa fija porcentual dividida por 100
+uno_E_swaps_SOFR_observados.csv,base_tasa_fija,ACT/360,Base leída del descriptor contractual
+uno_E_swaps_SOFR_observados.csv,fecha_inicio_nemotecnico,AAAA-MM-DD,"Segundo bloque aammdd después de US$, según nomenclatura SP"
+uno_E_swaps_SOFR_observados.csv,fecha_vencimiento,AAAA-MM-DD,"Primer bloque AAMMDD después de US$, según nomenclatura SP"
+uno_E_swaps_SOFR_observados.csv,anio_vencimiento,AAAA,Año calendario del vencimiento exacto
+uno_E_swaps_SOFR_observados.csv,plazo_residual_anios_act365,años,"Días efectivos desde cartera hasta vencimiento, divididos por 365; para tramos gráficos"
+uno_E_swaps_SOFR_observados.csv,tramo_residual,"3m,6m,9m,12m,18m,2y,5y,10y","Tramo residual más cercano, con empate hacia el tramo mayor"
+uno_E_swaps_SOFR_observados.csv,plazo_economico,campo original SP,Duración/plazo económico reportado; se conserva sin imputaciones y no sustituye la madurez residual
+uno_E_swaps_SOFR_observados.csv,precio,CLP por unidad según manual SP,Campo original; no es el nocional
+uno_E_swaps_SOFR_observados.csv,inversion,CLP,Monto invertido/valor reportado; no es el nocional USD
+uno_E_swaps_SOFR_observados.csv,tasa_pactada_del_fondo_swap,texto original,Tasa pagada por el fondo
+uno_E_swaps_SOFR_observados.csv,tasa_pactada_de_la_contraparte_swap,texto original,Tasa pagada por la contraparte y recibida por el fondo
+uno_E_swaps_SOFR_observados.csv,archivo_origen,nombre CSV anual,Miembro del ZIP original que contiene la fila
+uno_E_swaps_SOFR_observados.csv,fila_archivo,"entero, encabezado = 1",Línea exacta en el CSV anual; filas de datos comienzan en 2
+uno_E_swaps_SOFR_observados.csv,origen,observado,No se incluyen posiciones extrapoladas en esta base
