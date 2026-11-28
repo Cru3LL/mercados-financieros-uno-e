@@ -1,0 +1,422 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+
+<html>
+<head>
+<title>Superintendencia de Pensiones - Acceso a bases de datos p&uacute;blicas</title>
+<!--
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+-->
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link type="text/css" rel="stylesheet" href="/css/appscreen.css">
+<script type="text/javascript" src="/javascript/functions.js"></script>
+<script type="text/javascript" src="/css/proxy_js_frag_v11.php?context=bootstrap&frag=header_nav&title=Acceso a bases de datos p&uacute;blicas"></script>
+</head>
+<body>
+
+
+<html lang="es">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="/portal/institucional/594/channels-31_awesome_webfont_css.css">
+    <link rel="stylesheet" type="text/css" href="https://use.fontawesome.com/releases/v5.13.0/css/all.css">
+    <link rel="stylesheet" type="text/css" href="/portal/institucional/594/channels-31_css_estilos_spensiones.css">
+    <link rel="Top" type="text/html" href="/portal/institucional">
+    <link rel="shortcut icon" href="/portal/institucional/594/boxes-4052_favicon.ico">
+    <script type="text/javascript" src="/portal/institucional/594/channels-31_js_main.js"></script>
+    <script type="text/javascript" src="/portal/institucional/594/channels-31_js_cookies.js"></script>
+    <script type="text/javascript" src="/portal/institucional/594/channels-31_js_jquery.js"></script>
+    <style>
+        .lista-colapsable>.list-group>.list-group-item .list-group a:before,
+        .ntg-lista-colapsable>.list-group>.list-group-item .list-group a:before,
+        .lista-colapsable-simple>.list-group>.list-group-item .list-group a:before,
+        .ntg-lista-colapsable-simple>.list-group>.list-group-item .list-group a:before {
+            font-family: 'FontAwesome';
+            content: "";
+            color: #a94442;
+            margin-right: 5px;
+        }
+    </style>
+    
+    
+    <style>
+        label {
+            color: #043c7a;
+            font-size: 0.9em;
+            line-height: 200%;
+        }
+    </style>
+
+    <script src="https://www.google.com/recaptcha/api.js?render=6LdY_G8mAAAAAIkbfYun3SQIZeNIHm_lqPDkckWH"></script>
+
+    <SCRIPT LANGUAGE="JavaScript">
+        var i = 1;
+
+        function cleanVal() {
+            $('input[class="error"]').each(function(i) {
+                $(this).removeClass();
+            });
+
+            $('.texto_error').each(function(i) {
+                $(this).remove();
+            });
+
+            $('#mensaje').html('');
+
+        }
+
+        function valForm(form) {
+            cleanVal();
+
+            for (i = 0; i < form.informe.length; i++) {
+                if (form.informe[i].checked) {
+                    setTimeout(function() {
+                        grecaptcha.reset();
+                    }, 5000);
+                    return true;
+                }
+            }
+
+            alert("Debe eleccionar archivo o documento a descargar");
+            return false;
+        }
+
+        function onSubmit(token) {
+            if (valForm(document.datos)) {
+                document.getElementById("datos").submit();
+            }
+        }
+    </SCRIPT>
+    
+
+</head>
+
+<body>
+
+    <I>Presione (+/-) para ver/ocultar el detalle</I>
+    <br> <br>
+
+    <form action='downloadBDP.php' method='POST' name='datos' id='datos'>
+        <div class="lista lista-menu lista-colapsable" id="i__SP_pc_estadistica_menu_informes_1">
+
+            <ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Carteras hist&oacute;ricas de Inversi&oacute;n de los Fondos de Pensiones</b>
+
+                    <ul style="margin-left: 80px;">
+                        <li><label><input id="p1" type="radio" title="Descarga archivo" value="chist" name="informe" onClick="cleanVal();">&nbsp;Archivos de Carteras Hist&oacute;ricas de Inversi&oacute;n de los Fondos de Pensiones (Desde 2016 a la fecha) (114,6 MB).</label></li>
+
+                        <li><label><input id="p1" type="radio" title="Descarga archivo" value="chist_2006_2015" name="informe" onClick="cleanVal();">&nbsp;Archivos de Carteras Hist&oacute;ricas de Inversi&oacute;n de los Fondos de Pensiones (Desde 2006 a 2015) (164,0 MB).</label></li>
+
+                        <li><label><input id="p1" type="radio" title="Descarga archivo" value="chist_1996_2005" name="informe" onClick="cleanVal();">&nbsp;Archivos de Carteras Hist&oacute;ricas de Inversi&oacute;n de los Fondos de Pensiones (Desde 1996 a 2005) (151,7 MB).</label></li>
+
+                        <li><label><input id="p2" type="radio" title="Descarga archivo" value="docch" name="informe" onClick="cleanVal();">&nbsp;Documentaci&oacute;n archivos de Carteras Hist&oacute;ricas de Inversi&oacute;n de los Fondos de Pensiones</label></li>
+
+                        <li>
+                            <font size=-1>Fecha de cierre de la Base de Datos: 01/JUN/2026</font>
+                        </li>
+
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Historia Previsional de Afiliados</b>
+
+                    <ul style="margin-left: 80px;">
+                        <li><label><input id="p4" type="radio" title="Descarga archivo" value="hpa" name="informe" onClick="cleanVal();">&nbsp;Base de Datos de Historia Previsional de Afiliados (70,1 MB)</label></li>
+
+                        <li><label><input id="p5" type="radio" title="Descarga archivo" value="dochpa" name="informe" onClick="cleanVal();">&nbsp;Documentaci&oacute;n para la Base de Datos de Historia Previsional de Afiliados</label></li>
+
+                        <li>
+                            <font size=-1>Fecha de cierre de la Base de Datos: DIC-2025</font>
+                        </li>
+
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Muestra de datos de Afiliados al Seguro de Cesant&iacute;a</b>
+
+                    <ul style="margin-left: 80px;">
+                        <li><label><input id="p6" type="radio" title="Descarga archivo" value="mbdsc3" name="informe" onClick="cleanVal();">&nbsp;Muestra Afiliados al Seguro de Cesant&iacute;a 3% (649,4 MB)</label></li>
+
+                        <li><label><input id="p7" type="radio" title="Descarga archivo" value="mbdsc5" name="informe" onClick="cleanVal();">&nbsp;Muestra Afiliados al Seguro de Cesant&iacute;a 5% (1.082,3 MB)</label></li>
+
+                        <li><label><input id="p72" type="radio" title="Descarga archivo" value="mbdsc12" name="informe" onClick="cleanVal();">&nbsp;Muestra Afiliados al Seguro de Cesant&iacute;a 12% (2.601,3 MB)</label></li>
+
+                        <li><label><input id="p71" type="radio" title="Descarga archivo" value="docbdsc" name="informe" onClick="cleanVal();">&nbsp;Documentaci&oacute;n Muestra Afiliados al Seguro de Cesant&iacute;a</label></li>
+
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Tablas de Mortalidad</b>
+
+                    <ul style="margin-left: 80px;">
+                        <li><label><input id="p8" type="radio" title="Descarga archivo" value="tmor_xlsx" name="informe" onClick="cleanVal();">&nbsp;Tablas de Mortalidad en excel (todas) (0,1 MB)</label></li>
+                        <li><label><input id="p8" type="radio" title="Descarga archivo" value="tmor_2014" name="informe" onClick="cleanVal();">&nbsp;Insumos para construcci&oacute;n de Tablas de Mortalidad 2014 (37,7 MB)</label></li>
+                        <li><label><input id="p8" type="radio" title="Descarga archivo" value="tmor_2020" name="informe" onClick="cleanVal();">&nbsp;Insumos para construcci&oacute;n de Tablas de Mortalidad 2020 (30,5 MB)</label></li>
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Base de Datos de SCOMP</b>
+
+                    <ul style="margin-left: 80px;">
+
+                        <li><label><input id="p21" type="radio" title="Descarga archivo" value="1_solicitudes" name="informe" onClick="cleanVal();">&nbsp;Solicitudes de ofertas en Formato 7-ZIP (413,9 MB)</label></li>
+
+                        <li><label><input id="p22" type="radio" title="Descarga archivo" value="2_ofertas" name="informe" onClick="cleanVal();">&nbsp;Ofertas de rentas vitalicias en Formato 7-ZIP - Parte 1 (3.710,7 MB)</label></li>
+
+                        <li><label><input id="p23" type="radio" title="Descarga archivo" value="3_aceptaciones" name="informe" onClick="cleanVal();">&nbsp;Aceptaciones de ofertas de pensi&oacute;n en Formato 7-ZIP (77,3 MB)</label></li>
+
+                        <li><label><input id="pXX" type="radio" title="Descarga archivo" value="2_ofertas_muestra_acep" name="informe" onClick="cleanVal();">&nbsp;Oferta de rentas vitalicias (muestra aceptaciones) en Formato 7-ZIP (198,1 MB)</label></li>
+
+                        <li><label><input id="pXX" type="radio" title="Descarga archivo" value="2_ofertas_muestra_sol" name="informe" onClick="cleanVal();">&nbsp;Oferta de rentas vitalicias (muestra solicitudes) en Formato 7-ZIP (242,1 MB)</label></li>
+
+                        <li><label><input id="pXX" type="radio" title="Descarga archivo" value="4_clasificacion_riesgo" name="informe" onClick="cleanVal();">&nbsp;Clasificaci&oacute;n de riesgo en Formato 7-ZIP (0,01 MB)</label></li>
+
+                        <li><label><input id="pXX" type="radio" title="Descarga archivo" value="5_beneficiarios" name="informe" onClick="cleanVal();">&nbsp;Beneficiarios en Formato 7-ZIP (15,8 MB)</label></li>
+
+                        <li><label><input id="p24" type="radio" title="Descarga archivo" value="manual_scomp_2026" name="informe" onClick="cleanVal();">&nbsp;Documentaci&oacute;n BD Scomp</label></li>
+
+                        <li>
+                            <font size=-1>Fecha de cierre de la Base de Datos: Mayo-2026</font>
+                        </li>
+
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Base de datos de pensiones seg&uacute;n a&ntildeos cotizados</b>
+
+                    <ul style="margin-left: 80px;">
+                        <li><label><input id="p21" type="radio" title="Descarga archivo" value="1_bdpensiones" name="informe" onClick="cleanVal();">&nbsp;N&uacute;mero y monto promedio de pensiones pagadas, seg&uacute;n a&ntildeos cotizados a diciembre de 2025 (20,6 MB)</label></li>
+
+                        <li><label><input id="p22" type="radio" title="Descarga archivo" value="2_bdpensiones" name="informe" onClick="cleanVal();">&nbsp;N&uacute;mero, monto promedio de pensi&oacute;n de nuevos pensionados por vejez a diciembre de 2025 (0,1 MB)</label></li>
+
+                        <li><label><input id="p24" type="radio" title="Descarga archivo" value="manual_bdpensiones" name="informe" onClick="cleanVal();">&nbsp;Documentaci&oacute;n BD de pensiones</label></li>
+
+                        <li>
+                            <font size=-1>Fecha de cierre de la Base de Datos: Diciembre-2025</font>
+                        </li>
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Base de datos de retiros programados</b>
+
+                    <ul style="margin-left: 80px;">
+                        <li><label><input id="p31" type="radio" title="Descarga archivo" value="pagos_saldos_rp" name="informe" onClick="cleanVal();">&nbsp;Pensionados que reciben un pago de pensi&oacute;n a junio de 2024 (9,4 MB)</label></li>
+
+                        <li><label><input id="p32" type="radio" title="Descarga archivo" value="caracteristicas_rp" name="informe" onClick="cleanVal();">&nbsp;Afiliados pensionados en Retiro Programado o Renta Vitalicia con Retiro Programado (61,1 MB)</label></li>
+
+                        <li><label><input id="p34" type="radio" title="Descarga archivo" value="manual_base" name="informe" onClick="cleanVal();">&nbsp;Documentaci&oacute;n BD de retiros programados</label></li>
+
+                        <li>
+                            <font size=-1>Fecha de cierre de la Base de Datos: Junio-2025</font>
+                        </li>
+
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Base de datos de Pensi&oacute;n Garantizada Universal y Pilar Solidario</b>
+
+                    <ul style="margin-left: 80px;">
+                        <li><label><input id="p35" type="radio" title="Descarga archivo" value="benef_pgu_ps" name="informe" onClick="cleanVal();">&nbsp;Beneficiarios de Pensi&oacute;n Garantizada Universal y del Pilar Solidario (26,7 MB)</label></li>
+
+                        <li><label><input id="p36" type="radio" title="Descarga archivo" value="pagos_pgu_ps" name="informe" onClick="cleanVal();">&nbsp;Beneficios pagados en el mes de diciembre de 2025 (11,1 MB)</label></li>
+
+                        <li><label><input id="p37" type="radio" title="Descarga archivo" value="manual_pilar_solidario" name="informe" onClick="cleanVal();">&nbsp;Documentaci&oacute;n BD de Pensi&oacute;n Garantizada Universal y del pilar solidario</label></li>
+
+                        <li>
+                            <font size=-1>Fecha de cierre de la Base de Datos: Diciembre-2025</font>
+                        </li>
+
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Base de datos de Pensiones pagadas por el antiguo Sistema de Pensiones</b>
+
+                    <ul style="margin-left: 80px;">
+                        <li><label><input id="p38" type="radio" title="Descarga archivo" value="pens_ips_202512" name="informe" onClick="cleanVal();">&nbsp;Pensiones previsionales pagadas por el antiguo sistema de reparto en diciembre de 2025 (5,7 MB)</label></li>
+
+                        <li><label><input id="p39" type="radio" title="Descarga archivo" value="manual_pens_ips" name="informe" onClick="cleanVal();">&nbsp;Documentaci&oacute;n BD de pensiones previsionales pagadas por el antiguo sistema de reparto</label></li>
+
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Base de datos Cambios de AFP</b>
+
+                    <ul style="margin-left: 80px;">
+                        <li><label><input id="p40" type="radio" title="Descarga archivo" value="caracteristicas_afiliados" name="informe" onClick="cleanVal();">&nbsp; Informaci&oacute;n individual (36,2 MB)</label></li>
+
+                        <li><label><input id="p41" type="radio" title="Descarga archivo" value="informacion_mensual_cai" name="informe" onClick="cleanVal();">&nbsp; Registro hist&oacute;rico en Cuenta de Ahorro de Indemnizaci&oacute;n (CAI) (11,0 MB)</label></li>
+
+                        <li><label><input id="p42" type="radio" title="Descarga archivo" value="informacion_mensual_cav" name="informe" onClick="cleanVal();">&nbsp; Registro hist&oacute;rico en Cuenta de Ahorro Voluntario (CAV)(104,8 MB)</label></li>
+
+                        <li><label><input id="p43" type="radio" title="Descarga archivo" value="informacion_mensual_cciav" name="informe" onClick="cleanVal();">&nbsp; Registro hist&oacute;rico en Cuenta de Capitalizaci&oacute;n Individual de Afiliado Voluntario (CCIAV) (0,3 MB)</label></li>
+
+                        <li><label><input id="p44" type="radio" title="Descarga archivo" value="informacion_mensual_ccico" name="informe" onClick="cleanVal();">&nbsp; Registro hist&oacute;rico en Cuenta de Capitalizaci&oacute;n Individual de Cotizaciones Obligatorias (CCICO) (37,2 MB)</label></li>
+
+                        <li><label><input id="p45" type="radio" title="Descarga archivo" value="informacion_mensual_ccicv" name="informe" onClick="cleanVal();">&nbsp; Registro hist&oacute;rico en Cuenta de Capitalizaci&oacute;n Individual de Cotizaciones Voluntarias (CCICV) (141,5 MB)</label></li>
+
+                        <li><label><input id="p46" type="radio" title="Descarga archivo" value="informacion_mensual_ccidc" name="informe" onClick="cleanVal();">&nbsp; Registro hist&oacute;rico en Cuenta de Capitalizaci&oacute;n Individual de Dep&oacute;sitos Convenidos (CCIDC) (25,8 MB)</label></li>
+
+                        <li><label><input id="p47" type="radio" title="Descarga archivo" value="informacion_mensual_saldos" name="informe" onClick="cleanVal();">&nbsp; Registro hist&oacute;rico de Saldos de Cuentas (1.942,4 MB)</label></li>
+
+
+                        <li><label><input id="p49" type="radio" title="Descarga archivo" value="manual_cambioAFP" name="informe" onClick="cleanVal();">&nbsp; Documentaci&oacute;n BD de Cambio de AFP</label></li>
+
+                        <li>
+                            <font size=-1>Fecha de cierre de la Base de Datos: 31 de Diciembre 2025</font>
+                        </li>
+
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Muestra de datos de Empleadores del Seguro de Cesant&iacute;a</b>
+
+                    <ul style="margin-left: 80px;">
+                        <li><label><input id="p64" type="radio" title="Descarga archivo" value="muestra1" name="informe" onClick="cleanVal();">&nbsp;Muestra Empleadores del Seguro de Cesant&iacute;a 1% (777,9 MB)</label></li>
+
+                        <li><label><input id="p65" type="radio" title="Descarga archivo" value="muestra3" name="informe" onClick="cleanVal();">&nbsp;Muestra Empleadores del Seguro de Cesant&iacute;a 3% (1.878,3 MB)</label></li>
+
+                        <li><label><input id="p66" type="radio" title="Descarga archivo" value="manual" name="informe" onClick="cleanVal();">&nbsp;Documentaci&oacute;n BD de Empleadores del Seguro de Cesant&iacute;a</label></li>
+
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Solicitudes aprobadas
+                        y prestaciones pagadas de la Ley N&deg; 21.227 como de la Ley N&deg; 21.263</b>
+
+                    <ul style="margin-left: 80px;">
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="sapp" name="informe" onClick="cleanVal();">&nbsp;Solicitudes aprobadas y prestaciones pagadas, Ley N&deg; 21.227 (117,8 MB)</label></li>
+
+                        <li><label><input id="p68" type="radio" title="Descarga archivo" value="pago" name="informe" onClick="cleanVal();">&nbsp;Giros que originan las solicitudes por cesant&iacute;a aprobadas, Ley N&deg; 21.263 (103,8 MB)</label></li>
+
+                        <li><label><input id="p69" type="radio" title="Descarga archivo" value="sapr" name="informe" onClick="cleanVal();">&nbsp;Solicitudes aprobadas por el empleador, Ley N&deg; 21.263 (74,5 MB)</label></li>
+
+                        <li><label><input id="p70" type="radio" title="Descarga archivo" value="manualsapp" name="informe" onClick="cleanVal();">&nbsp;Manual (0,8 MB)</label></li>
+
+                        <li>
+                            <font size=-1>Fecha de cierre de la Base de Datos: DIC-2021</font>
+                        </li>
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Muestra de datos de Solicitudes de retiros del 10%</b>
+
+                    <ul style="margin-left: 80px;">
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="muestra_r1_r2_r3" name="informe" onClick="cleanVal();">&nbsp;Muestra de datos de Solicitudes de retiros del 10% (Ley 21.248, Ley 21.295 y Ley 21.330) (73,3 MB)</label></li>
+
+                        <li><label><input id="p70" type="radio" title="Descarga archivo" value="Documentacion_Muestra" name="informe" onClick="cleanVal();">&nbsp;Documentaci&oacute;n Muestra de Solicitudes de retiros del 10%</label></li>
+
+                        <li>&nbsp;</li>
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Base de datos de traspasos de fondos de cuentas obligatorias</b>
+
+                    <ul style="margin-left: 80px;">
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="traspaso_fondos" name="informe" onClick="cleanVal();">&nbsp;Base de datos de traspasos de fondos de cuentas obligatorias (184,8 MB)</label></li>
+
+                        <li><label><input id="p70" type="radio" title="Descarga archivo" value="Documentacion_Traspasos" name="informe" onClick="cleanVal();">&nbsp;Documentaci&oacute;n Base de datos de Traspasos de Fondos</label></li>
+
+                        <li>
+                            <font size=-1>Fecha de cierre de la Base de Datos: 31-DIC-2025</font>
+                        </li>
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Muestra de datos de afiliados activos al Sistema de Pensiones</b>
+
+                    <ul style="margin-left: 80px;">
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="m_caracteristicas_afiliados" name="informe" onClick="cleanVal();">&nbsp;Caracter&iacute;sticas de los afiliados (7,5 MB)</label></li>
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="m_informacion_mensual_ccico" name="informe" onClick="cleanVal();">&nbsp;Informaci&oacute;n mensual de las CCICO (294,6 MB)</label></li>
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="m_informacion_mensual_cciav" name="informe" onClick="cleanVal();">&nbsp;Informaci&oacute;n mensual de las CCIAV (0,1 MB)</label></li>
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="m_informacion_mensual_saldos" name="informe" onClick="cleanVal();">&nbsp;Informaci&oacute;n mensual de saldos (606,9 MB)</label></li>
+
+                        <li><label><input id="p70" type="radio" title="Descarga archivo" value="m_documentacion" name="informe" onClick="cleanVal();">&nbsp;Documentaci&oacute;n </label></li>
+
+                        <li>
+                            <font size=-1>Fecha de cierre de la Base de Datos: JUNIO-2025</font>
+                        </li>
+
+                        <li>&nbsp;</li>
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Muestra de datos de afiliados pensionados por vejez D.L. 3.500</b>
+
+                    <ul style="margin-left: 80px;">
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="mdapv_caracteristicas_afiliados" name="informe" onClick="cleanVal();">&nbsp;Caracter&iacute;sticas de los afiliados (1,2 MB)</label></li>
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="mdapv_informacion_mensual_ccico" name="informe" onClick="cleanVal();">&nbsp;Informaci&oacute;n mensual de las CCICO (33,8 MB)</label></li>
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="mdapv_informacion_mensual_cciav" name="informe" onClick="cleanVal();">&nbsp;Informaci&oacute;n mensual de las CCIAV (37,8 KB)</label></li>
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="mdapv_informacion_mensual_saldos" name="informe" onClick="cleanVal();">&nbsp;Informaci&oacute;n mensual de saldos (149,8 MB)</label></li>
+
+                        <li><label><input id="p70" type="radio" title="Descarga archivo" value="mdapv_documentacion" name="informe" onClick="cleanVal();">&nbsp;Documentaci&oacute;n </label></li>
+
+                        <li>
+                            <font size=-1>Fecha de cierre de la Base de Datos: JUNIO-2024</font>
+                        </li>
+
+                        <li>&nbsp;</li>
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Base de Datos del Bono por Hijo</b>
+
+                    <ul style="margin-left: 80px;">
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="bonhij_base_beneficiarias_bh" name="informe" onClick="cleanVal();">&nbsp;Base Beneficiarias (11,7 MB)</label></li>
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="bonhij_base_pagos_bh" name="informe" onClick="cleanVal();">&nbsp;Base Pagos (1,5 MB)</label></li>
+
+                        <li><label><input id="p70" type="radio" title="Descarga archivo" value="bonhij_documentacion" name="informe" onClick="cleanVal();">&nbsp;Documentaci&oacute;n </label></li>
+
+                        <li>
+                            <font size=-1>Fecha de cierre de la Base de Datos: AGOSTO-2025</font>
+                        </li>
+
+                        <li>&nbsp;</li>
+                    </ul>
+
+                <li><a class="pnid-642 pv-pid-0 pvid-9972 cid-31">&nbsp;</a><b>Base de estudio sobre tasas de reemplazo</b>
+
+                    <ul style="margin-left: 80px;">
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="pensionados_2015_2022" name="informe" onClick="cleanVal();">&nbsp;Pensionados 2015-2022 (2,3 MB)</label></li>
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="movimientos_pensionados_2015_2022" name="informe" onClick="cleanVal();">&nbsp;Movimientos pensionados 2015-2022 (30,6 MB)</label></li>
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="retiros_no_pensionados" name="informe" onClick="cleanVal();">&nbsp;Retiros no pensionados (0,4 MB)</label></li>
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="movimientos_no_pensionados" name="informe" onClick="cleanVal();">&nbsp;Movimientos no pensionados (1,3 MB)</label></li>
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="01_genera_base_con_ingreso_prom_12meses_final_vc" name="informe" onClick="cleanVal();">&nbsp;Do file genera base con ingreso promedio 12 meses (1,3 KB)</label></li>
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="02_ejemplos_tabulacion_final" name="informe" onClick="cleanVal();">&nbsp;Do file ejemplos tabulaciones (1,3 KB)</label></li>
+
+                        <li><label><input id="p70" type="radio" title="Descarga archivo" value="descripcion_bases_documento_tr_vf" name="informe" onClick="cleanVal();">&nbsp;Documentaci&oacute;n para la base de datos estudio sobre tasas de reemplazo (235,5 KB)</label></li>
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="01_genera_base_con_ingreso_prom_12_60_120_meses" name="informe" onClick="cleanVal();">&nbsp;Do file genera base con ingreso promedio 12, 60 y 120 meses (1,7 KB)</label></li>
+
+                        <li><label><input id="p67" type="radio" title="Descarga archivo" value="02_ejemplos_tabulacion_anexo" name="informe" onClick="cleanVal();">&nbsp;Do file ejemplos tabulaciones anexo (0,8 KB)</label></li>
+
+                        <li>&nbsp;</li>
+                    </ul>
+
+
+            </ul>
+
+
+        </div>
+
+        <br /><br />
+
+        <div class="form-group text-center margen-arriba-md">
+            <button type="submit" data-sitekey="6LdY_G8mAAAAAIkbfYun3SQIZeNIHm_lqPDkckWH" data-callback='onSubmit' data-action='submit' class="btn btn-primary btn-block g-recaptcha" id="btn_buscar">Descargar Archivo</button>
+        </div>
+
+    </form>
+    Cualquier consulta relacionada con los datos proporcionados puede enviarla a <img src='mailbdp.png' align='top'>
+    <br /><br /><br />
+    </div>
+
+    
+    <script type="text/javascript" src="/portal/institucional/594/boxes-4072_js_file.js"></script>
+    <script type="text/javascript" src="/portal/institucional/594/boxes-4071_js_file.js"></script>
+    
+</body>
+
+</html>
+<script type="text/javascript" src='/css/proxy_js_frag_v11.php?context=bootstrap&frag=footer'></script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "archivo_fuente_recibido_sha256": "de66f18d620ea58433ef641a81b81c95109843af8c95ec7ffc01daf54641568f",
+  "archivo_fuente_bytes": 117399042,
+  "catalogo_url": "https://www.spensiones.cl/apps/bdp/index.php",
+  "seleccion_formulario": "chist",
+  "contenido_original": [
+    {
+      "nombre": "cartera_mensual_2016.csv",
+      "bytes": 46029968
+    },
+    {
+      "nombre": "cartera_mensual_2017.csv",
+      "bytes": 43032197
+    },
+    {
+      "nombre": "cartera_mensual_2018.csv",
+      "bytes": 43109510
+    },
+    {
+      "nombre": "cartera_mensual_2019.csv",
+      "bytes": 47664271
+    },
+    {
+      "nombre": "cartera_mensual_2020.csv",
+      "bytes": 51086897
+    },
+    {
+      "nombre": "cartera_mensual_2021.csv",
+      "bytes": 49880955
+    },
+    {
+      "nombre": "cartera_mensual_2022.csv",
+      "bytes": 52132510
+    },
+    {
+      "nombre": "cartera_mensual_2023.csv",
+      "bytes": 56839224
+    },
+    {
+      "nombre": "cartera_mensual_2024.csv",
+      "bytes": 65031829
+    },
+    {
+      "nombre": "cartera_mensual_2025.csv",
+      "bytes": 78990588
+    },
+    {
+      "nombre": "cartera_mensual_2026.csv",
+      "bytes": 42645737
+    }
+  ],
+  "miembros_conservados": [
+    {
+      "nombre": "cartera_mensual_2024.csv",
+      "bytes": 65031829,
+      "sha256": "db0d8386817632814a6734a2e8c19fa6a43b295be653e65dc129f4915fd5894f"
+    },
+    {
+      "nombre": "cartera_mensual_2025.csv",
+      "bytes": 78990588,
+      "sha256": "a0dc0060e1f1367495371832cd5bdf2768a90e347cdeecc61abcf7db2acb544c"
+    },
+    {
+      "nombre": "cartera_mensual_2026.csv",
+      "bytes": 42645737,
+      "sha256": "ff2d17966d79648bec16ecd3906d40a2518ab6b9c146b1b5c4136077f168ed91"
+    }
+  ],
+  "nota": "Se conservan sin alterar los CSV anuales de 2024, 2025 y 2026; se omiten los otros años del contenedor original. La descarga original comienza con los dos bytes ok antes de PK."
+}
