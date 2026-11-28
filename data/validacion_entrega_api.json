@@ -1,0 +1,26 @@
+{
+  "archivo_recibido_sha256": "e46caf18ccc0095115502325a461b53f39b66c514aae4248467003830c88139b",
+  "revision_fecha_chile": "2026-11-09",
+  "descarga_api_utc": "2026-11-10T01:09:52.679344+00:00",
+  "series_api_recibidas": 11,
+  "huellas_api_verificadas": true,
+  "series_api_coinciden_con_fotografia_publica": true,
+  "observaciones_mensuales_CMT": 1320,
+  "meses_CMT": 120,
+  "madureces_CMT": 11,
+  "regeneracion_offline_con_red_bloqueada": true,
+  "csv_regenerados_coincidentes": 21,
+  "notebook_ejecutado": true,
+  "archivo_clave_personal_incluido": false,
+  "cambios": [
+    "Nombre recomendado day_of_week para evitar advertencia de pandas",
+    "Documentación y manifiesto actualizados a la descarga API recibida",
+    "Restaurada la plantilla FRED_API_KEY.env.example sin credenciales, ausente en el ZIP recibido"
+  ],
+  "cartera_base": "2026-06-30",
+  "meses_pendientes_extrapolacion": [
+    "2026-07",
+    "2026-08",
+    "2026-09"
+  ]
+}
