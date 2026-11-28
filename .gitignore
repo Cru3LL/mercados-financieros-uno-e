@@ -1,0 +1,7 @@
+FRED_API_KEY.env
+*.env
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+data/raw/versiones_anteriores/
+data/raw/fred_api_anterior_*/

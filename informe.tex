@@ -1,0 +1,381 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\IfFileExists{spanish.ldf}{\usepackage[spanish,es-tabla,es-nodecimaldot,es-noshorthands]{babel}}{}
+\usepackage[a4paper,margin=2.45cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,graphicx,xcolor}
+\usepackage{caption,needspace,fancyhdr,microtype,hyperref}
+
+\definecolor{azul}{HTML}{17365D}
+\hypersetup{hidelinks,pdftitle={Efecto de los swaps de tasas extranjeras en los fondos de pensiones}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{11pt plus 3pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.12}
+\captionsetup{font=small,labelfont=bf,justification=centering,hypcap=false}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Mercados Financieros\enspace\textbar\enspace EAE3301}
+\fancyhead[R]{\small AFP Uno, Fondo E}
+\fancyfoot[C]{\small\thepage}
+\AtBeginDocument{%
+  \renewcommand{\figurename}{Figura}%
+  \renewcommand{\tablename}{Tabla}%
+  \renewcommand{\refname}{Referencias}%
+}
+
+\input{resultados/tablas/resultados_macros.tex}
+\newcommand{\pregunta}[2]{\Needspace{4\baselineskip}\pdfbookmark[1]{#1. #2}{pregunta-#1}\subsection*{#1. #2}}
+\newcommand{\fuente}[1]{\par\vspace{2pt}{\footnotesize\textit{#1}\par}}
+\newcommand{\figura}[5][.92]{%
+  \par\smallskip\begingroup\centering
+  \begin{minipage}{#1\linewidth}\centering
+    \includegraphics[width=\linewidth]{resultados/figuras/#2.pdf}%
+    \captionof{figure}{#3}\label{#4}\fuente{#5}%
+  \end{minipage}\par\endgroup\smallskip}
+\newsavebox{\cajatabla}
+\newcommand{\tablares}[4]{%
+  \par\smallskip\begingroup\centering
+  \begin{minipage}{\linewidth}\centering\small
+    \captionof{table}{#2}\label{#3}%
+    \sbox{\cajatabla}{\input{resultados/tablas/#1.tex}}%
+    \ifdim\wd\cajatabla>\linewidth\resizebox{\linewidth}{!}{\usebox{\cajatabla}}%
+    \else\usebox{\cajatabla}\fi\fuente{#4}%
+  \end{minipage}\par\endgroup\smallskip}
+
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{.8cm}
+\includegraphics[width=.78\linewidth]{informe/recursos/logo_uc.png}\par
+\vspace{1.2cm}
+{\large Instituto de Economía\par}
+{\large Mercados Financieros \textbar\ EAE3301\par}
+\vspace{1.7cm}
+{\color{azul}\rule{.84\linewidth}{.65pt}\par}
+\vspace{.55cm}
+{\LARGE\bfseries Efecto de los swaps de tasas extranjeras\par
+ en los fondos de pensiones\par}
+\vspace{.52cm}
+{\Large AFP Uno, Fondo E\par}
+\vspace{.55cm}
+{\color{azul}\rule{.84\linewidth}{.65pt}\par}
+\vfill
+\begin{minipage}{.72\linewidth}
+\raggedright
+\textbf{Profesor} \quad Jaime Casassus\par\smallskip
+\textbf{Integrantes}\par
+\Autores\par\smallskip
+\textbf{Dígitos verificadores} \quad 6, K y K\par\smallskip
+\textbf{Fecha} \quad \FechaInforme
+\end{minipage}
+\vspace{.9cm}
+\end{titlepage}
+
+\section*{Introducción}
+Entre enero y septiembre de 2026 el Fondo E del sistema registró una caída real de 10,39\%, según la cifra de referencia del enunciado. El episodio plantea dos preguntas distintas. La primera es cuánto contribuyeron al resultado del fondo sus swaps de tasas en dólares. La segunda es qué pasó con la pensión que podía financiar una persona próxima a jubilar. Para responder la primera analizamos el Fondo E de AFP Uno. Para la segunda, relacionamos el riesgo de su cartera con el costo de financiar pagos futuros en UF.
+
+Primero estimamos la estructura temporal de tasas par del Tesoro de Estados Unidos. Luego reconstruimos las posiciones del fondo con las carteras de la Superintendencia de Pensiones (SP) y usamos el SIID del Banco Central para estimar los tres cierres que faltaban en la descarga. Finalmente, calculamos la sensibilidad y los cambios de valor de los contratos hasta septiembre de 2026. El valor cuota y los montos de las carteras publicadas son datos observados. Los valores de los swaps y la contribución que calculamos dependen de la curva y las convenciones del modelo.
+
+\pdfbookmark[0]{Módulo I}{modulo-I}
+\section*{Módulo I. Estructura de tasas de interés en dólares}
+
+\pregunta{1}{¿Qué representa una tasa CMT y cómo se construye?}
+La CMT a diez años responde a una pregunta concreta. Si hoy el Tesoro estadounidense emitiera un bono nominal a diez años por USD 100, ¿qué cupón fijo anual permitiría venderlo por esos mismos USD 100? Ese cupón es la \emph{tasa par} a diez años. Si fuera 4\%, el bono pagaría USD 2 cada semestre y devolvería además los USD 100 al vencimiento. Mañana, la CMT volvería a referirse a un bono hipotético con diez años completos por delante. El bono emitido hoy conservaría su cupón y tendría un día menos de vida. Así se pueden comparar plazos constantes a través del tiempo. \cite{treasuryfaq,treasurysecurities}
+
+Las \emph{Treasury notes} y los \emph{Treasury bonds} nominales pagan intereses cada seis meses. En el extremo corto, las \emph{Treasury bills} concentran el pago en el vencimiento. El interés de una letra comprada a descuento es la diferencia entre el valor facial y el precio pagado. El Tesoro incorpora las cotizaciones de las letras con la convención de rendimiento equivalente de bono para construir el tramo corto. \cite{treasurysecurities,treasurymethod}
+
+La Fed de Nueva York obtiene cotizaciones indicativas de compra de los títulos nominales más recientemente subastados, alrededor de las 15:30, hora de Nueva York, cada día de negociación. Estas cotizaciones reflejan los precios a los que se ofrece comprar. El Departamento del Tesoro las usa para construir la curva diaria y leer tasas en plazos prefijados, incluso si ningún título vence exactamente en ese plazo. El 6 de diciembre de 2021 sustituyó el ajuste mediante \emph{splines} de Hermite por interpolación monótona convexa de las tasas \emph{forward} implícitas. La Junta de Gobernadores difunde las CMT en H.15 y FRED distribuye las series utilizadas en este trabajo. \cite{treasurymethod,fedhquince}
+
+La distinción importa al valorizar un swap. Si $D(t)$ es el valor actual de un dólar pagadero en $t$ años y $c_m$ es el cupón par anual en decimales, un bono de valor facial uno con $2m$ semestres cumple
+\[
+1=\frac{c_m}{2}\sum_{j=1}^{2m}D(j/2)+D(m).
+\]
+Una tasa cero a $m$ años se deduce de $D(m)$ para un solo pago. La CMT a $m$ años incorpora también los descuentos de los cupones anteriores. Por ello ajustamos Nelson y Siegel a rendimientos par y, en el módulo III, recuperamos los factores de descuento antes de valorar los flujos de fechas distintas. \cite{claserenta}
+
+\pregunta{2}{Descarga y construcción de la muestra}
+Descargamos por la API de FRED las once series de la Tabla~\ref{tab:madureces}. Seleccionamos en cada serie el último dato no faltante de cada mes entre octubre de 2016 y septiembre de 2026. El archivo \texttt{p02\_CMT\_mensuales\_tabla.csv} conserva cada fecha efectiva y el cierre calendario, con una fila por mes y una columna por madurez. Verificamos 120 cierres completos, con 11 tasas en cada fecha y 1.320 observaciones en total. Excluimos los plazos de 1,5, 2 y 4 meses por cobertura incompleta. La descarga vía \texttt{fredapi} corresponde al 9 de noviembre de 2026, hora de Santiago. \cite{fred}
+
+\begin{center}\small
+\begin{minipage}{.9\linewidth}\centering
+\captionof{table}{Madureces y códigos de FRED incluidos en la estimación}\label{tab:madureces}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Plazos de hasta un año & Plazos intermedios & Plazos largos \\
+\midrule
+1 mes (DGS1MO) & 2 años (DGS2) & 10 años (DGS10) \\
+3 meses (DGS3MO) & 3 años (DGS3) & 20 años (DGS20) \\
+6 meses (DGS6MO) & 5 años (DGS5) & 30 años (DGS30) \\
+1 año (DGS1) & 7 años (DGS7) & \\
+\bottomrule
+\end{tabular}
+\fuente{Fuente. FRED, publicación H.15.}
+\end{minipage}
+\end{center}
+
+\pregunta{3}{Evolución de las tasas a tres meses, dos y diez años}
+La Figura~\ref{fig:cmt} usa tres meses (DGS3MO), dos años (DGS2) y diez años (DGS10) para representar los tramos corto, mediano y largo. La estimación de Nelson y Siegel utiliza las once madureces de la pregunta 2.
+
+A fines de 2021, la tasa a dos años ya subía mientras la de tres meses seguía cerca de cero. Esto sugiere que el mercado anticipó parte del endurecimiento monetario antes de que la Fed elevara su tasa en marzo de 2022. Luego el tramo corto subió más que el largo y, en junio de 2023, la tasa a tres meses superó a la de diez años en 162 pb. La inversión es compatible con la expectativa de tasas cortas más bajas en el futuro. La prima por plazo también influye en la pendiente. \cite{fedmarzo2022,fedcurvatasas}
+
+Entre junio de 2023 y septiembre de 2026, el diferencial de diez años menos tres meses pasó de $-162$ a 109 pb. El alza de 148 pb a diez años aportó algo más de la mitad de ese empinamiento y la caída de 123 pb a tres meses aportó el resto. La tasa a dos años apenas varió entre ambos cierres.
+
+El alza de 111 pb en la tasa a diez años entre diciembre de 2025 y septiembre de 2026 señala un riesgo para Uno E. Si el tramo largo de la curva de swaps acompaña ese movimiento, recibir fijo a esos plazos pierde valor, porque la tasa pactada se vuelve menos atractiva frente a la tasa fija de mercado.
+\figura{p03_tasas_CMT}{Tasas CMT a tres meses, dos años y diez años}{fig:cmt}{Fuente. FRED. Octubre de 2016 a septiembre de 2026.}
+
+\pregunta{4}{Estimación de Nelson y Siegel con \texorpdfstring{$\tau=1$}{tau igual a uno}}
+Para la tasa par del mes $t$ y madurez $m$ estimamos
+\begin{equation}
+ y_t(m)=\beta_{0t}+\beta_{1t}A(m,\tau)+\beta_{2t}\left[A(m,\tau)-e^{-m/\tau}\right],
+ \qquad A(m,\tau)=\frac{1-e^{-m/\tau}}{m/\tau}.
+ \label{eq:ns}
+\end{equation}
+Usamos $m$ y $\tau>0$ en años y expresamos $y_t(m)$ en porcentaje. Fijado el mismo $\tau$ para toda la muestra, los tres regresores de \eqref{eq:ns} son conocidos y ajustamos por mínimos cuadrados los coeficientes de cada mes. A $\tau=1$ año, la suma de los 120 SCR mensuales es \SCRUno{} puntos porcentuales al cuadrado, calculada con 1.320 observaciones.
+
+\pregunta{5}{Elección del parámetro \texorpdfstring{$\tau$}{tau}}
+Evaluamos $SCR(\tau)=\sum_{t=1}^{120}\sum_{j=1}^{11}\widehat u_{tj}(\tau)^2$ en una grilla positiva de 0,01 a 100 años, con mayor densidad en la región de 0,05 a 10 años. La Figura~\ref{fig:tau} muestra el mínimo interior, que refinamos dentro de sus dos valores vecinos. Obtenemos $\widehat{\tau}=\text{\TauOpt}$ años y un SCR mínimo de \SCROpt{} puntos porcentuales al cuadrado sobre las mismas 1.320 observaciones. El ajuste de la Tabla~\ref{tab:ns} reduce el SCR en \MejoraSCR\% respecto de $\tau=1$ y la raíz del error cuadrático medio es de \RMSE{} pb.
+\tablares{p04_p05_ajuste_NS}{Ajuste con tau fijo y tau optimizado}{tab:ns}{Fuente. Estimación propia con las series CMT de FRED.}
+\figura[.84]{p05_perfil_tau}{Suma de cuadrados de los residuos según tau}{fig:tau}{Fuente. Estimación propia con las series CMT de FRED.}
+
+\pregunta{6}{¿Qué revelan el nivel, la pendiente y la curvatura?}
+La Figura~\ref{fig:betas} sigue los tres coeficientes en los 120 cierres de octubre de 2016 a septiembre de 2026, usando el mismo $\widehat{\tau}$ en todos los meses. En la ecuación~\eqref{eq:ns}, $\beta_0$ es el nivel al que converge la curva par en el extremo largo. Un aumento de $\beta_0$, manteniendo fijos los otros factores, eleva todas las tasas por igual. En el extremo corto la curva converge a $\beta_0+\beta_1$. Por ello el diferencial \emph{largo menos corto} entre los dos extremos es $-\beta_1$. Para plazos concretos, como diez años y tres meses, interviene también la curvatura.
+\figura[.86]{p06_betas}{Nivel, pendiente y curvatura estimados en cada cierre mensual}{fig:betas}{Fuente. Estimación propia con las once CMT de FRED. Coeficientes en puntos porcentuales.}
+
+\textbf{Del aplanamiento a la inversión.} Entre octubre de 2016 y diciembre de 2018, el diferencial observado entre diez años y tres meses pasó de 1,50 a 0,24 puntos porcentuales. En el modelo, $\beta_1$ se acercó a cero, de $-2,40$ a $-0,50$. Esto describe un acercamiento del extremo corto al largo que ya era visible antes del episodio de inversión. En diciembre de 2020, $\beta_0$ era 1,91 y $\beta_1$ era $-1,74$. El extremo corto implícito se situaba así en torno a 0,17\%, por debajo del largo. En junio de 2023 el nivel había subido a 3,73, pero el corto implícito alcanzaba 5,60\%. El cambio de signo en $\beta_1$ recoge que las tasas cortas habían subido más que las largas. La Tabla~\ref{tab:factores} contrasta esa lectura con dos tasas efectivamente observadas. En junio de 2023 la CMT a diez años estaba 1,62 puntos porcentuales bajo la de tres meses. El modelo reproduce la inversión, aunque estima una brecha menor, de 1,47 puntos.
+\tablares{p06_factores_y_pendiente}{Coeficientes de Nelson y Siegel y diferencial observado y ajustado en seis cierres}{tab:factores}{Fuente. Elaboración propia con FRED. Las tres primeras cifras son coeficientes en puntos porcentuales (pp).}
+
+\textbf{Qué cambió en el tramo medio.} La carga de $\beta_2$ se anula al acercarse a los dos extremos y alcanza su máximo a \PicoCurvatura{} años con el $\widehat{\tau}$ estimado. En diciembre de 2025, la curvatura aportaba \CurvaDic{} puntos a la tasa ajustada a ese plazo, respecto de la curva que habrían producido solo el nivel y la pendiente. En septiembre de 2026 aportaba $+$\CurvaSep{} puntos. Desapareció así la depresión del tramo medio y el nivel de largo plazo también subió, de 5,18 a 5,69. Esta combinación ayuda a entender por qué recibir una tasa fija pactada antes del alza podía perder valor aun cuando las tasas a tres meses, dos años y diez años variaron en magnitudes distintas. \cite{claserenta,claseswaps}
+
+\textbf{Validación en toda la muestra.} Calculamos el diferencial diez años menos tres meses con las dos CMT y volvimos a calcularlo con la curva ajustada a esos mismos plazos. Los signos coinciden en \AcuerdosSigno{} de 120 cierres y la correlación entre los diferenciales es \CorrelacionPendiente. Las discrepancias se concentran cerca de una curva plana. En octubre de 2022, por ejemplo, la brecha observada era de $-12$ pb y el ajuste daba aproximadamente $+8$ pb. El modelo conserva los principales episodios de inversión y empinamiento, con menor precisión para fechar el cambio de signo. Es una comprobación dentro de la muestra de estimación. Distinguir expectativas de política monetaria y premios por plazo exigiría información adicional. \cite{fedcurvatasas}
+
+\pregunta{7}{Comparación con las tasas par de Svensson}
+Usamos las 30 series SVENPY01 a SVENPY30 de la Federal Reserve Board para los últimos días hábiles requeridos. Contrastamos las tasas par a las mismas madureces enteras y graficamos, además, las CMT con las que ajustamos Nelson y Siegel. Las cuatro comparaciones están en la Figura~\ref{fig:sven}.
+
+En diciembre de 2023 ambas curvas muestran tasas cortas altas y un descenso hacia el tramo medio. En diciembre de 2024 y diciembre de 2025 tienen un mínimo corto seguido por una subida hacia el tramo largo. Según la Tabla~\ref{tab:sven}, la mayor diferencia global se observa en septiembre de 2026, cuando la raíz del error cuadrático medio llega a 9,62 pb y la mayor brecha puntual es de 15,01 pb a ocho años, con Nelson y Siegel por encima de la Fed. El modelo de Svensson tiene factores adicionales y usa un universo de bonos distinto al de las CMT. Estas diferencias ayudan a entender por qué ambos ajustes pueden presentar la misma forma general y divergir en puntos específicos. \cite{fedgsw}
+\figura[.88]{p07_comparacion_SVENPY}{Curvas par estimadas y tasas SVENPY de la Fed}{fig:sven}{Fuentes. FRED, series CMT, y Federal Reserve Board, SVENPY.}
+\tablares{p07_diferencias_SVENPY}{Brechas entre Nelson y Siegel y Svensson, de uno a treinta años}{tab:sven}{Fuente. Cálculos propios. La mayor brecha conserva el signo de NS menos Fed.}
+
+\Needspace{9\baselineskip}
+\pdfbookmark[0]{Módulo II}{modulo-II}
+\section*{Módulo II. Posiciones vigentes en swaps de tasas extranjeras}
+
+\pregunta{8}{AFP asignada, patrimonio y rentabilidad del Fondo E}
+Los dígitos verificadores 6, K y K dan $(6+0+0)\bmod 7=6$. Corresponde el \textbf{Fondo E de AFP Uno}. Tomamos de la Superintendencia de Pensiones (SP) el valor cuota y el patrimonio al 31 de diciembre de 2025 y en los nueve cierres mensuales de enero a septiembre de 2026. Para cada fecha usamos la UF en pesos de la sección \emph{Valores monetarios} de la misma institución. Ambas descargas son del 9 de noviembre de 2026. La Tabla~\ref{tab:fondo} presenta los diez cierres y permite reproducir las dos figuras. \cite{valoresp}
+
+Sea $VC_t$ el valor en pesos de una cuota y $UF_t$ el precio de una UF. El retorno mensual nominal es $r_t^N=VC_t/VC_{t-1}-1$. El real es $r_t^R=(1+r_t^N)/(UF_t/UF_{t-1})-1$. Para acumular, encadenamos los factores mensuales. Así, con $0$ igual al 31 de diciembre, los retornos acumulados son $VC_t/VC_0-1$ en pesos y $(VC_t/UF_t)/(VC_0/UF_0)-1$ en UF. Ambos comienzan en cero.
+\tablares{p08_rentabilidades_mensuales}{Valor cuota, patrimonio, UF y rentabilidades mensuales y acumuladas de Uno E}{tab:fondo}{Fuente. SP, Fondo E y Valores monetarios. MM CLP indica millones de pesos. Diciembre es la base del acumulado.}
+
+\textbf{Qué explica que crezca el patrimonio mientras cae la cuota.} La Figura~\ref{fig:pat} muestra un aumento del patrimonio desde 387,41 hasta 418,94 mil millones de pesos entre diciembre y abril. Después retrocede y cierra septiembre en 397,75 mil millones, todavía \CambioPatrimonio\% sobre diciembre. En marzo se ve por qué sería un error interpretar ese aumento como rentabilidad. Respecto de febrero, el patrimonio pasó de 397,41 a 414,38 mil millones de pesos y, al mismo tiempo, cada cuota perdió 0,52\% nominal.
+
+Al dividir patrimonio por valor cuota, la cantidad implícita de cuotas pasa de 5,68 a 6,26 millones entre diciembre y septiembre, un alza de \CambioCuotas\%. Por la identidad \emph{patrimonio = número de cuotas $\times$ valor cuota}, ese aumento compensó la pérdida por cuota en el patrimonio total. Para un afiliado que conservó las mismas cuotas, la experiencia fue la de la Figura~\ref{fig:ret}. Los saldos de cierre por sí solos no permiten repartir el cambio en la cantidad de cuotas entre cotizaciones, traspasos y retiros.
+\figura[.83]{p08_patrimonio}{Patrimonio de Uno E al cierre de cada mes, en miles de millones de pesos}{fig:pat}{Fuente. SP, valores cuota y patrimonio del Fondo E.}
+\figura[.83]{p08_rentabilidad_acumulada}{Rentabilidad nominal y real acumulada de una cuota desde el 31 de diciembre de 2025}{fig:ret}{Fuente. Cálculo propio con el valor cuota y la UF de cierre de la SP.}
+
+\textbf{Cuándo se perdió poder adquisitivo.} En febrero, ambas rentabilidades acumuladas eran positivas. En abril todavía se ganaba 0,59\% en pesos respecto de diciembre, pero ya se perdía 0,39\% en UF. En junio la cuota volvió a superar su valor inicial en pesos en 0,26\%, mientras que en UF quedaba 2,43\% por debajo. La caída posterior se concentró en julio y septiembre, con retornos reales mensuales de $-3,24\%$ y $-4,66\%$. El pequeño avance real de agosto apenas interrumpió esa trayectoria.
+
+En los nueve meses, la cuota rindió \RetNom\% nominal y la UF subió \AlzaUF\%. Un saldo inicial de 100 UF, mantenido en el fondo sin aportes ni retiros, terminó en \SaldoCienUF{} UF. La pérdida real de \RetReal\% dejó a Uno E \BrechaSistema{} puntos porcentuales por encima del $-10,39\%$ del promedio del Fondo E citado en el enunciado. La comparación mide el resultado de la cartera completa. Para cuantificar la parte atribuible a los swaps usamos sus flujos y valorizaciones en la pregunta 20. \cite{valoresp,enunciado}
+
+\pregunta{9}{¿Cómo cambió el uso de derivados en el sistema de pensiones?}
+Usamos los 36 cierres de octubre de 2023 a septiembre de 2026 para el conjunto de fondos de pensiones. El Monitor de Derivados del SIID identifica las series y obtuvimos sus valores de los cuadros DER\_RES\_POS\_02 y DER\_TAS\_FP\_STO\_01 de la Base de Datos Estadísticos del Banco Central. Los archivos del 9 de noviembre de 2026 indican que julio, agosto y septiembre son provisorios en esa publicación. La unidad original es \emph{millones de dólares estadounidenses}. Dividimos las cifras por mil para presentar miles de millones de USD. La fuente ya expresa todos los instrumentos en esa moneda, incluso aquellos cuyo subyacente es local. \cite{siid,cuadrosbde}
+
+\textbf{De dónde proviene el crecimiento.} La Figura~\ref{fig:siidsub} muestra los tres subyacentes que el BCCh informa al primer nivel de agregación. Son tipo de cambio, inflación UF--CLP y tasa de interés. La Tabla~\ref{tab:siidsistema} abre el componente de tasa en swaps promedio cámara en pesos y swaps de tasa extranjera. El total subió de 283,2 a un máximo de 1.108,0 miles de millones de USD entre octubre de 2023 y abril de 2026. Los swaps de tasa extranjera explican el \PesoAumentoExt\% de ese aumento, y su participación en el total pasó de \PartExtInicio\% a \PartExtAbril\%. Mientras el volumen cambiario terminó abril por debajo de su nivel inicial, los contratos de tasa extranjera crecieron de 40,8 a 696,7. El cambio dominante fue, por tanto, la composición del mercado hacia instrumentos de tasa.
+\figura[.87]{p09_derivados_subyacente}{Nocional vigente del sistema de pensiones por subyacente y total}{fig:siidsub}{Fuente. BCCh, SIID/BDE, DER\_RES\_POS\_02. La línea superior corresponde al total publicado.}
+\tablares{p09_composicion_y_sentido}{Composición de los derivados y sentido de los swaps de tasa extranjera en cierres seleccionados}{tab:siidsistema}{Fuente. BCCh, SIID/BDE. Miles de millones de USD. Compra y venta fija suman el bruto de tasa extranjera. En septiembre de 2025, el subtotal de tasas publicado supera en USD \DiferenciaSIID{} millones la suma de cámara y tasa extranjera. Preservamos las cifras publicadas.}
+
+\textbf{Por qué un bruto menor puede coexistir con un neto mayor.} En el SIID, vender tasa variable equivale a recibir fija, y comprar variable equivale a pagar fija. En la Tabla~\ref{tab:siidsistema} y la Figura~\ref{fig:siidswap}, el bruto suma ambos nocionales y el neto resta las ventas fijas de las compras fijas. En marzo de 2026 el bruto alcanzaba 644,1 y el neto era $-3,2$ miles de millones de USD. Los contratos vigentes se compensaban casi por completo al sumar sus principales por sentido.
+
+Entre abril y septiembre el bruto de tasa extranjera bajó de 696,7 a 501,6 miles de millones de USD, lo que explica el \PesoCaidaExt\% de la caída del total de derivados. Las compras fijas terminaron cerca de 357 en ambos extremos del período. Las ventas fijas, en cambio, cayeron de 340,2 a 144,5. Al quedar menos contratos en el sentido opuesto, el neto comprador pasó de 16,3 a 212,5 y de \NetoSobreBrutoAbril\% a \NetoSobreBrutoSept\% del bruto. Los cierres muestran esta recomposición y permiten situarla en el tiempo. No distinguen qué parte obedeció a vencimientos, cierres anticipados o nuevas operaciones. La relación temporal con el cambio regulatorio se examina en la pregunta 16.
+\figura[.87]{p09_swaps_SIID}{Swaps vigentes de tasa extranjera del sistema, por sentido de la tasa fija}{fig:siidswap}{Fuente. BCCh, SIID/BDE, DER\_TAS\_FP\_STO\_01. La línea vertical señala el 9 de abril de 2026.}
+
+\textbf{Qué exposición se puede inferir.} El nocional es el principal de referencia para calcular intereses. Un neto comprador mayor deja, a igualdad de plazos, más principal recibiendo la tasa fija pactada. Si suben las tasas de mercado, esos cobros pierden valor respecto de los de un swap nuevo. La magnitud depende de los vencimientos y de cómo se mueva cada tramo de la curva. Dos carteras con el mismo neto pueden tener sensibilidades distintas. Para pasar del agregado del sistema al riesgo de Uno E hacen falta los contratos del propio fondo, que reconstruimos a continuación. \cite{claseswaps,siid}
+
+\pregunta{10}{Identificación de contratos SOFR y sentido de las patas}
+Filtramos las carteras de Uno E por el descriptor \texttt{SFRUS\$360} en cualquiera de las patas. Obtenemos 4.759 registros mensuales. Quince tienen nocional cero y vencen el día de la cartera. Quedan 4.744 registros mensuales con nocional vigente.
+
+La variable \texttt{tasa\_pactada\_del\_fondo\_swap} indica lo que paga el fondo. El segundo campo, \texttt{tasa\_pactada\_de\_la\_contraparte\_swap}, indica lo que paga la contraparte y, por tanto, lo que recibe el fondo. Una \textbf{compra fija} recibe fijo y paga SOFR. Una \textbf{venta fija} paga fijo y recibe SOFR. Tomamos el nocional de \texttt{unidades} y la madurez del primer bloque de fecha posterior a \texttt{US\$} en el nemotécnico. El bloque siguiente contiene la fecha de inicio. \cite{manualsp,compendiodos}
+
+\pregunta{11}{Posiciones observadas por mes y año de madurez}
+La base es la \textbf{cartera publicada del 30 de junio de 2026}, última disponible en la descarga de la SP del 9 de noviembre. La \textbf{Tabla~\ref{tab:observadas} del apéndice A (página~\pageref{tab:observadas})} contiene la respuesta completa por mes y año de madurez, con \FilasObservadas{} filas correspondientes a los \CierresObservados{} cierres desde enero de 2024. Cada cifra proviene de los registros publicados de AFP Uno, Fondo E. Enero, febrero y marzo de 2024 tienen cartera publicada y saldo SOFR cero. En esos tres cierres, un guion en la columna de madurez indica que ningún contrato tiene vencimiento que reportar. \cite{manualsp}
+
+Para cada contrato vigente usamos el principal en USD del campo \texttt{unidades} y el año de vencimiento del primer bloque de fecha que sigue a \texttt{US\$} en el nemotécnico. Para cada par mes--año sumamos por separado los principales de los swaps que reciben tasa fija y pagan SOFR (\emph{compra fija}) y de los que pagan fija y reciben SOFR (\emph{venta fija}). El neto comprador es la primera suma menos la segunda. Un mismo contrato vigente en dos cierres figura en cada foto mensual. Sumar las filas de meses distintos contaría nuevamente ese principal. Los totales por sentido de cada mes se conciliaron con las carteras de la SP. \cite{manualsp,compendiodos}
+
+\textbf{Cómo se formó la posición.} La Tabla~\ref{tab:hitospos} resume cierres que permiten distinguir un aumento de actividad de un aumento del neto. En abril de 2024 aparecen los primeros USD 20 millones, todos de compra fija con vencimiento en 2034. En diciembre ya había USD 194,44 millones a cada lado. Aunque el neto sumaba exactamente cero, para 2025 el fondo era vendedor neto por USD 193,84 millones y los saldos compradores vencían en años posteriores. El aparente equilibrio global encubría una exposición a la diferencia entre tasas cortas y largas.
+\tablares{p11_evolucion_observada}{Evolución de los nocionales observados de Uno E en cierres seleccionados, en millones de USD}{tab:hitospos}{Fuente. Carteras históricas de la SP. El bruto suma compras y ventas. El detalle de todos los cierres y vencimientos está en el apéndice A.}
+
+En diciembre de 2025 el bruto había llegado a USD 1.092,48 millones y el neto era apenas USD 0,10 millones. El neto se mantuvo en USD 0,15 millones en abril y mayo de 2026. Su aumento a USD \NetoBase{} millones en junio se explica por un incremento de USD 47,40 millones en compras y de USD 21,70 millones en ventas respecto de mayo. En Uno E ambas posiciones crecieron durante junio, mientras que en el agregado del sistema las ventas fijas venían cayendo. Esa diferencia ayuda a evaluar con qué cautela usar los movimientos del SIID para completar los meses siguientes.
+
+\textbf{Dónde quedaba el riesgo en junio.} La Tabla~\ref{tab:base} abre el cierre base por vencimiento. De USD \VentaBase{} millones de ventas fijas, USD 681,54 millones (\VentasAnioBase\%) vencían en el propio 2026. Las compras sumaban USD \CompraBase{} millones. Solo los vencimientos de 2030 y 2035 reunían \ComprasDosAnios\% del total comprado. El plazo residual medio ponderado era de \PlazoCompra{} años para las compras y \PlazoVenta{} para las ventas. El neto representaba solo \NetoBrutoBase\% del bruto. Usarlo como medida de cobertura ocultaría esa diferencia de plazos. Una subida persistente de las tasas largas puede reducir el valor de cobros fijos durante años, mientras que la compensación que ofrecen las ventas de vencimiento próximo dura pocos meses. En la pregunta 17 medimos ese efecto mediante el PV01.
+\tablares{p11_cartera_base_por_anio}{Cartera observada de Uno E al 30 de junio de 2026, por año de madurez}{tab:base}{Fuente. Carteras históricas de la SP. Valores en USD. El total reconcilia con la última fila de la Tabla~\ref{tab:hitospos}, expresada en millones.}
+
+\pregunta{12}{Estimación de julio, agosto y septiembre}
+Sea $b$ el cierre de junio, $A_t^d$ el nocional agregado del SIID y $d$ el sentido fijo. Para cada contrato base $k$ aplicamos
+\begin{equation}
+N_{t,k}^{d}=N_{b,k}^{d}\frac{A_t^d}{A_b^d},
+\qquad N_t^{\mathrm{neto}}=N_t^{\mathrm{compra}}-N_t^{\mathrm{venta}}.
+\end{equation}
+En el SIID, compra de tasa variable equivale a venta fija y venta de tasa variable equivale a compra fija. Escalamos cada lado por separado con los factores de la Tabla~\ref{tab:ratios}. La participación de Uno E en el agregado correspondiente queda fija en su valor de junio.
+
+Para preservar los pesos por tramo, las tasas fijas pactadas y las duraciones de referencia por sentido y tramo, construimos una cartera sintética para cada cierre. Desplazamos el calendario base por el número de días transcurridos desde junio a ese cierre, de modo que cada contrato sintético conserva el plazo residual base. Esta regla representa una renovación entre cierres. Los vencimientos publicados se guardan por separado de los simulados. Dentro de cada mes, los contratos de la cartera inicial envejecen como se indica en la pregunta 19. La Tabla~\ref{tab:extension} del apéndice B presenta los tres cierres con origen «Estimado». El CSV consolidado identifica el origen de cada fila de las dos tablas. Las dos fuentes se descargaron el 9 de noviembre de 2026, hora de Santiago. \cite{manualsp,siid}
+\tablares{p12_factores_extrapolacion}{Factores de escala sobre la cartera base de junio}{tab:ratios}{Fuente. Cálculo propio con los nocionales brutos del SIID por sentido.}
+
+La Figura~\ref{fig:shares} muestra cuánto han variado las participaciones de Uno E en los agregados que usamos para extrapolar. En diciembre de 2025, Uno E representaba aproximadamente 0,202\% de las compras y 0,200\% de las ventas fijas del sistema. En junio de 2026 las participaciones fueron 0,203\% y 0,330\%. La participación del tramo de 10 años en las compras cayó de 48,40\% en diciembre de 2024 a 36,24\% en junio de 2026. En la Figura~\ref{fig:plazos}, la cartera base tiene un plazo medio ponderado de \PlazoCompra{} años para compra y \PlazoVenta{} para venta. El detalle histórico de ponderaciones por tramo queda en \texttt{p12\_composicion\_historica\_por\_tramo.csv}. La extrapolación hereda la composición de junio, lo que limita cuánto podemos inferir sobre la estrategia del fondo en los meses estimados.
+\figura[.86]{p12_participaciones}{Participación de Uno E en las compras y ventas fijas del sistema}{fig:shares}{Fuentes. Carteras de la SP y agregados del SIID.}
+\figura[.86]{p12_plazos_historicos}{Plazo residual ponderado por nocional de la cartera observada}{fig:plazos}{Fuente. Carteras de la SP.}
+
+\pregunta{13}{Posiciones por tramos de plazo residual}
+En cada registro calculamos el plazo restante en años, con días efectivos divididos por 365. Asignamos el tramo más próximo entre 3m, 6m, 9m, 12m, 18m, 2y, 5y y 10y. En empate, usamos el mayor. En la Figura~\ref{fig:positions}, las compras fijas son positivas, las ventas fijas son negativas y la línea negra es el neto. El sombreado gris cubre los tres cierres estimados. Los totales mensuales por sentido coinciden con las Tablas~\ref{tab:observadas} y~\ref{tab:extension}. Las madureces exactas, observadas o modeladas según la fecha, se utilizan en la valorización.
+En junio de 2026, el 82,34\% del nocional comprado se ubicaba en los tramos de cinco y diez años, mientras que el 95,71\% del vendido pertenecía al tramo más corto. Esta composición explica cómo podían crecer ambas barras y seguir cerca de cero la línea del neto. En la zona gris, el neto sube hasta USD \NetoSept{} millones en septiembre porque la extrapolación reduce las ventas más que las compras. Esa subida cuantifica lo que predice la regla de la pregunta 12 para Uno E.
+\figura{p13_posiciones_por_plazo}{Nocionales de Uno E por plazo residual y sentido de operación}{fig:positions}{Fuentes. Carteras históricas de la SP y SIID. El corte vertical señala la reforma de abril.}
+
+\pregunta{14}{Principales contrapartes de la cartera base}
+Ordenamos las instituciones por la suma de compra y venta fija. En la Tabla~\ref{tab:cp} se presentan las cinco principales y se agrupa el resto en «Otras». Son instituciones bancarias locales y una contraparte bancaria no residente. Scotiabank Chile explica \PrimeraContraparte\% del nocional bruto, y las primeras cinco explican \TopCinco\%. La tabla distingue a Scotiabank Chile de The Bank of Nova Scotia como entidades reportadas. La concentración por nocional es informativa sobre la dependencia contractual. Para medir exposición crediticia se requerirían los valores de mercado y los acuerdos de neteo y garantías por contraparte.
+\tablares{p14_contrapartes}{Contrapartes de Uno E al 30 de junio de 2026}{tab:cp}{Fuente. Cartera publicada por la SP. Participaciones sobre el bruto de USD \BrutoBase{} millones.}
+
+\clearpage
+\pdfbookmark[0]{Módulo III}{modulo-III}
+\section*{Módulo III. Regulación, exposición y desempeño}
+
+\pregunta{15}{Regulación de derivados y cambio de abril de 2026}
+El régimen anterior ya exigía políticas de riesgos, controles internos y responsabilidades de gobierno corporativo. El 9 de abril de 2026, la Resolución Exenta 549 y la NCG 362 incorporaron dos restricciones cuantitativas para el episodio analizado. El \textbf{límite de exposición en derivados (LED)} compara la exposición máxima estimada frente a escenarios de estrés con los activos bajo administración. El máximo es 3\% para A y B, 2,5\% para C y 2\% para D y E. Se excluyen del LED los derivados de cobertura de moneda según la definición del régimen. La \textbf{razón de cobertura de liquidez (RCL)} divide la reserva de activos líquidos de alta disponibilidad por la suma de la exposición actual y los requerimientos de riesgo de derivados. El mínimo es 100\% por grupo de monedas. \cite{regimenanterior,regimenabril,ncg362}
+
+La norma pide control diario y reporte semanal, y requiere mecanismos formales de mitigación de contraparte para las nuevas operaciones, mediante colateral bilateral o una entidad de contraparte central reconocida. Los límites tuvieron un período de adecuación de hasta 210 días corridos. La NCG otorgó hasta 360 días para contar con mecanismos de mitigación para el 100\% de las nuevas operaciones. En un swap largo que recibe fijo, un alza de tasas puede elevar las pérdidas de estrés y, por tanto, el uso del LED. El mismo movimiento puede exigir liquidez para entregar garantías. Los dos límites dan incentivos a ajustar sensibilidades, plazos, contrapartes y reservas líquidas. \cite{ncg362,comunicadosp}
+
+\pregunta{16}{Evolución alrededor de la reforma}
+En los agregados del sistema, las ventas fijas disminuyen de USD 340,19 mil millones en abril a USD 144,54 mil millones en septiembre, mientras las compras se mantienen cerca de USD 357 mil millones en ambos cierres. La Figura~\ref{fig:siidswap} muestra cómo esa caída eleva el neto comprador. La Figura~\ref{fig:positions} y la Tabla~\ref{tab:abril} muestran el caso de Uno E. Entre marzo y abril, suben ambos lados en aproximadamente USD 40 millones y el neto queda en USD 0,15 millones. Junio registra aumentos en ambos lados respecto de abril y un neto ya mayor, de USD \NetoBase{} millones.
+\tablares{p16_posiciones_abril}{Compra, venta y neto de Uno E alrededor de abril de 2026 (millones de USD)}{tab:abril}{Fuentes. Carteras SP hasta junio y extrapolación con el SIID desde julio.}
+
+La caída posterior de las ventas y el aumento del neto en Uno E se ven en los meses imputados. La regla de extrapolación transmite el movimiento del sistema a la cartera sintética. Los datos observados de Uno E no muestran una reducción inmediata del nocional después de la reforma. El LED pudo favorecer ajustes de PV01 por tramo y la RCL una gestión más estricta de garantías. Para estimar el efecto de la reforma sobre Uno se necesitarían carteras observadas posteriores y separar esos cambios de las decisiones habituales de inversión.
+
+\pregunta{17}{PV01 de la última cartera observada por año de madurez}
+Una tasa par aproxima la tasa fija a la que se originaría un swap de valor cero bajo la convención del modelo. Como vimos en la clase de swaps, recibir fijo y pagar flotante equivale a una posición larga en un bono de cupón fijo y corta en una nota flotante, con cancelación de sus principales al vencimiento. Las tasas par permiten plantear esa equivalencia. Para descontar cada flujo, recuperamos factores de descuento con el bootstrap de renta fija. Si $s_i$ es la tasa par decimal al semestre $i$,
+\begin{equation}
+ D_i=\frac{1-\tfrac12 s_i\sum_{j<i}D_j}{1+\tfrac12s_i},\qquad T_i=i/2.
+ \label{eq:bootstrap}
+\end{equation}
+Interpolamos $\log D$ entre nodos y usamos $D(T)=[1+s(T)T]^{-1}$ para el primer semestre. Bajo la curva única y las convenciones expuestas en la pregunta 19, el precio limpio de una compra fija con tasa $K$ y nocional $N$ es
+\begin{equation}
+V_t=N\left[K\sum_{u_j>t}\alpha_jD_t(u_j)-K\alpha_{\mathrm{dev},t}
+               -\big(1-D_t(T)\big)\right].
+\label{eq:precio}
+\end{equation}
+Cada $u_j$ es una fecha de pago fijo posterior a $t$, $\alpha_j$ es la fracción ACT/360 del cupón y $\alpha_{\mathrm{dev},t}$ es el tiempo devengado desde el último pago en la misma base. $T$ es la fecha final. El término $1-D_t(T)$ valora los intereses flotantes limpios por unidad de nocional bajo la aproximación SOFR compuesta, sin rezago de pago. La venta fija invierte el signo. Calculamos
+\begin{equation}
+PV01_i=\frac{V_i(s-1\,\mathrm{pb})-V_i(s+1\,\mathrm{pb})}{2}.
+\end{equation}
+Repetimos el bootstrap para cada desplazamiento paralelo y sumamos por año de vencimiento. Un PV01 positivo mide una ganancia ante una baja de un punto base. La Tabla~\ref{tab:pv01} reporta los resultados al 30 de junio.
+\tablares{p17_PV01_por_anio}{PV01 de compra, venta y neto por año de madurez}{tab:pv01}{Fuentes. Carteras de la SP y curva del Módulo I. Unidades de USD por punto base.}
+\figura[.87]{p17_PV01}{Sensibilidad por año de vencimiento al 30 de junio de 2026}{fig:pv}{Fuente. Cálculo propio. Los años se muestran como categorías de vencimiento.}
+
+El procedimiento utiliza Treasury como aproximación a la curva SOFR/OIS. Los spreads entre ambas curvas pueden cambiar por diferencias de colateral, financiamiento y liquidez. Omitirlos afecta los valores y sus cambios mensuales. Los PV01 son sensibilidades del modelo frente a la curva de referencia, con una convención de signo opuesta a la VPB regulatoria ante una subida de tasas. \cite{claserenta,claseswaps,nyfed,ncg362}
+
+\pregunta{18}{Exposición por horizonte y duración de la cartera}
+Al 30 de junio, las compras fijas aportan USD \PVCompra{} por pb y las ventas fijas USD \PVVenta{} por pb. El neto es USD \PVTotal{} por pb. Las ventas reducen la duración, pero se concentran en plazos mucho más cortos. En la Figura~\ref{fig:pv}, el vencimiento 2026 tiene sensibilidad negativa y la exposición compradora más grande se concentra en el año 2035. El pequeño neto de nocionales de junio oculta la sensibilidad de los flujos largos.
+
+En términos de renta fija, la combinación se parece a mantener un bono largo financiado con deuda a tasa corta. Usar un swap permite tomar esa exposición sin desembolsar el nocional. Normalizado por el patrimonio de junio en la misma moneda, el PV01 implica \DurFondo{} años de sensibilidad adicional a un movimiento paralelo en la curva USD. Se trata de una aproximación de primer orden. Para medir un cambio de pendiente habría que desplazar separadamente distintos tramos de la curva y revalorizar los contratos. El eventual premio por plazo es una compensación esperada por asumir ese riesgo. \cite{claseswaps}
+
+\pregunta{19}{Cambios mensuales en el valor de los swaps}
+Para febrero de 2024 a septiembre de 2026 fijamos la cartera $\mathcal P_{t-1}$ al cierre anterior y la valoramos dos veces. Usamos la curva de cada cierre y los plazos restantes de los mismos contratos a cada fecha:
+\begin{equation}
+MTM_t=V(\mathcal P_{t-1};s_t,t)-V(\mathcal P_{t-1};s_{t-1},t-1).
+\end{equation}
+La cartera de enero de 2024 inicia la serie. Valoramos en cero los contratos ya vencidos al fin de un mes. Las primeras posiciones SOFR aparecen en abril de 2024, por lo que afectan el cálculo desde mayo. Julio de 2026 todavía parte de una cartera observada, la de junio. Agosto y septiembre parten de las carteras estimadas de julio y agosto.
+
+Como las carteras no incluyen el calendario completo, suponemos pagos semestrales desde el inicio informado, con un último período irregular si corresponde. Usamos ACT/360 para los intereses y ACT/365 para medir el horizonte de descuento. En la pata fija, el flujo tiene tasa $K$ pactada. En la flotante, suponemos SOFR overnight compuesta y la misma curva para proyectar y descontar, con pago al final del período. En \eqref{eq:precio} restamos el devengo y aquí excluimos los pagos de intereses dentro del mes. El cambio de valor limpio así definido deja fuera el \emph{carry} y las operaciones intrames.
+
+La Figura~\ref{fig:mtmm} muestra que el mayor aumento mensual de valor fue de USD 7,85 millones en febrero de 2026. En marzo el MTM pasa a USD $-11{,}46$ millones y en septiembre llega a USD \PeorMTM{} millones. La suma de 2026 hasta septiembre es USD \MTMAnual{} millones. En toda la ventana, el cambio acumulado alcanza USD \MTMTotal{} millones (Figura~\ref{fig:mtma}). En agosto y septiembre los resultados también recogen el supuesto de proporcionalidad, como indica el sombreado.
+\figura[.88]{p19_MTM_mensual}{Cambio mensual de valor limpio de los swaps de Uno E}{fig:mtmm}{Fuentes. SP, SIID y curvas estimadas. El área gris usa carteras iniciales estimadas.}
+\figura[.88]{p19_MTM_acumulado}{Suma acumulada de cambios de valor desde febrero de 2024}{fig:mtma}{Fuentes. SP, SIID y curvas estimadas. Unidades de millones de USD.}
+
+\pregunta{20}{Contribución a la rentabilidad nominal en 2026}
+Convertimos el MTM a CLP con el dólar de cierre publicado por la SP. Dividimos por el patrimonio en CLP del cierre anterior y encadenamos las contribuciones mensuales:
+\begin{equation}
+ r_t^{\mathrm{swaps}}=\frac{MTM_t^{\mathrm{USD}}\,TC_t^{\mathrm{CLP/USD}}}{P_{t-1}^{\mathrm{CLP}}},
+ \qquad
+ R_t^{\mathrm{swaps}}=\prod_{s=\mathrm{enero}}^t (1+r_s^{\mathrm{swaps}})-1.
+\end{equation}
+La Figura~\ref{fig:contrib} compara la contribución nominal acumulada de los swaps (\AporteSwaps\%) con la rentabilidad nominal acumulada del valor cuota (\RetNom\%). La Tabla~\ref{tab:contrib} muestra que septiembre registra el mayor aporte negativo ($-4{,}47\%$ del patrimonio inicial). La comparación deja fuera la atribución del resto de la cartera, que incluye renta fija chilena, movimientos de tasas locales y de UF, otras posiciones y coberturas cambiarias. Además, convertir el cambio en USD al dólar de cierre deja fuera la reexpresión cambiaria del valor inicial del swap. La sensibilidad a frecuencias alternativas queda documentada en la Tabla~\ref{tab:robustez}.
+\tablares{p20_contribuciones}{Contribución mensual y acumulada de los swaps}{tab:contrib}{Fuente. Cálculo propio con el MTM de la pregunta 19 y datos de patrimonio y dólar de la SP.}
+\figura[.88]{p20_comparacion_contribucion}{Contribución nominal acumulada de los swaps y rentabilidad de Uno E}{fig:contrib}{Fuente. Cálculo propio. Base común al 31 de diciembre de 2025.}
+\tablares{robustez_frecuencia}{Sensibilidad a la frecuencia supuesta de pagos}{tab:robustez}{Fuente. Cálculo propio. Se mantienen las curvas y carteras de la especificación principal.}
+
+\Needspace{12\baselineskip}
+\pregunta{21}{Conclusión e implicancias para el retiro programado}
+En Uno E, la estrategia amplificó el riesgo frente a las tasas largas de Estados Unidos. En junio, un neto de apenas USD \NetoBase{} millones coexistía con un PV01 de USD \PVTotal{} por pb porque el fondo recibía fijo a plazos largos y pagaba fijo principalmente a plazos cortos. Esta exposición contribuyó negativamente al desempeño hasta septiembre. Nuestra evaluación se apoya en la magnitud del PV01 y el aporte nominal de \AporteSwaps\%, sujeto a la curva Treasury, la exclusión de carry y las carteras imputadas.
+
+La pregunta para un afiliado próximo a jubilar es si esa exposición protegía su capacidad de financiar una pensión en UF. Casassus analiza los swaps en dólares como una cobertura cruzada ante la falta de profundidad en los instrumentos locales de largo plazo. La parte de los movimientos de tasas USD que acompaña a las tasas en UF puede ayudar al calce. El componente propio de la curva estadounidense genera riesgo de base. Esto enlaza con la cobertura estadística de la clase. Si proyectamos los cambios de tasas USD sobre los cambios en tasas UF,
+\begin{equation}
+\Delta y^{\mathrm{USD}}=c+\gamma\,\Delta y^{\mathrm{UF}}+\epsilon,
+\qquad
+\gamma=\frac{\operatorname{Cov}(\Delta y^{\mathrm{USD}},\Delta y^{\mathrm{UF}})}
+                  {\operatorname{Var}(\Delta y^{\mathrm{UF}})},
+\end{equation}
+la sensibilidad asociada a las tasas UF sería $\gamma D_{\mathrm{USD}}$, manteniendo las demás condiciones. Los \DurFondo{} años estimados aquí corresponden a $D_{\mathrm{USD}}$. Para medir el calce local habría que estimar $\gamma$ por tramo y compararlo, junto con los bonos en UF del fondo, con la sensibilidad del costo de la pensión. Casassus y Larraín documentan que en 2026 el costo estimado de una renta vitalicia se abarató mucho menos de lo que cayó el Fondo E. Tomamos ese contraste como motivación y evaluamos por separado el retiro programado, cuyo cálculo usa el capital necesario unitario (CNU) y su tasa técnica. \cite{casassusdf,casassuslarrain,clasehedging,spcnu}
+
+Para cuantificar el efecto en \textbf{retiro programado}, compararíamos a la misma fecha el saldo observado y el de una cartera alternativa factible, evaluados con el CNU aplicable al afiliado. En una fórmula simplificada, con $B$ en UF y $a$ como el CNU anual efectivo,
+\begin{equation}
+ p_{\rm mes}\simeq\frac{B}{12a},
+ \qquad
+ \Delta p_{\rm mes}\simeq\frac{B_{\rm observado}-B_{\rm alternativo}}{12a}.
+\end{equation}
+Antes de simular, necesitaríamos saldo inicial, cotizaciones, retiros y traspasos, edad y beneficiarios, tablas de mortalidad, tasa técnica y fecha de pensión. La cartera alternativa podría reducir los swaps USD y reemplazar la parte que cubre el riesgo local por bonos largos en UF, en la medida en que su liquidez lo permita. Para valorarla incorporaríamos retornos, costos, márgenes y garantías de ambas estrategias. También probaríamos cambios del CNU si se compara entre fechas distintas. \cite{spcnu}
+
+A modo de cálculo ilustrativo, partimos de 1.000 UF con cero aportes y retiros. Encadenamos la rentabilidad efectiva en un escenario y, en el otro, restamos cada mes la contribución estimada de los swaps a la rentabilidad nominal, con la misma UF de cierre. Los saldos en septiembre serían \SaldoActual{} y \SaldoEscenario{} UF. Con $a=15$ en ambos casos, la diferencia de \DiferenciaSaldo{} UF equivale a \DiferenciaPension{} UF mensuales. Este ejercicio da una escala del canal del saldo con un CNU supuesto. Una estimación de perjuicio requiere la cartera alternativa y el cálculo previsional descritos antes.
+
+Para evaluar si la estrategia protegió al afiliado, importa cómo cambia la pensión financiable ante los mismos shocks que mueven el valor de la cartera. La duración en USD, el riesgo de base frente a la UF y las necesidades de garantías se deben medir conjuntamente. En instrumentos locales suficientemente líquidos, el fondo podría obtener sensibilidad a los plazos relevantes para la pensión con menor dependencia de la curva estadounidense. \cite{casassusdf}
+
+\section*{Código, datos y uso de inteligencia artificial}
+El análisis está escrito en Python y el informe en \LaTeX. El programa \texttt{main.py} regenera tablas y gráficos desde las bases originales guardadas en \texttt{data/raw/}, con rutas relativas y sin conexión. \texttt{README.md} explica las dependencias y la ejecución. La descarga opcional de FRED lee la clave de un archivo local que se excluye del paquete. Los resultados hechos con Python quedan en \texttt{resultados/figuras/} y \texttt{resultados/tablas/}.
+
+\textbf{Enlace al código y los datos.} \EnlaceCodigo
+
+Se utilizó ChatGPT/Codex (GPT-6 y GPT-6.2) para apoyar la programación, la revisión de fuentes y la redacción. Se comprobaron la cobertura de la muestra, los totales por origen de cartera, la correspondencia entre tablas y figuras, el repricing de la curva par, los signos del PV01 y la reproducción de resultados sin conexión. La revisión final y la interpretación corresponden al grupo.
+
+
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}\raggedright
+\bibitem{casassusdf} Casassus, J. (10 de noviembre de 2026). \emph{Pensiones en UF, coberturas en dólares}. Diario Financiero. \href{https://www.df.cl/opinion/columnistas/pensiones-en-uf-coberturas-en-dolares}{\textcolor{azul}{[enlace]}}
+\bibitem{casassuslarrain} Casassus, J. y Larraín, M. (17 de octubre de 2026). \emph{¿Cuánta pensión perdió el Fondo E?} La Tercera. \href{https://www.latercera.com/opinion/noticia/cuanta-pension-perdio-el-fondo-e/}{\textcolor{azul}{[enlace]}}
+\bibitem{claserenta} Casassus, J. (2026). \emph{Renta fija II}. Clase 4, Mercados Financieros (EAE3301), Instituto de Economía UC.
+\bibitem{clasehedging} Casassus, J. (2026). \emph{Hedging}. Clase 7, Mercados Financieros (EAE3301), Instituto de Economía UC.
+\bibitem{claseswaps} Casassus, J. (13 de octubre de 2026). \emph{Swaps}. Clase 8, Mercados Financieros (EAE3301), Instituto de Economía UC.
+\bibitem{treasuryfaq} U.S. Department of the Treasury. \emph{Interest Rates Frequently Asked Questions}. \href{https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/interest-rates-frequently-asked-questions}{\textcolor{azul}{[enlace]}}
+\bibitem{treasurysecurities} Bureau of the Fiscal Service, U.S. Department of the Treasury. \emph{Investing Directly with the U.S. Treasury}. Descripción de letras, notas y bonos nominales. \href{https://treasurydirect.gov/forms/sec009.pdf}{\textcolor{azul}{[enlace]}}
+\bibitem{fedhquince} Board of Governors of the Federal Reserve System. \emph{H.15 Selected Interest Rates}. \href{https://www.federalreserve.gov/releases/h15/}{\textcolor{azul}{[enlace]}}
+\bibitem{treasurymethod} U.S. Department of the Treasury. \emph{Treasury Yield Curve Methodology}. \href{https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology}{\textcolor{azul}{[enlace]}}
+\bibitem{fred} Federal Reserve Bank of St. Louis. \emph{FRED API y series diarias DGS}. \href{https://fred.stlouisfed.org/docs/api/fred/series_observations.html}{\textcolor{azul}{[enlace]}}
+\bibitem{fedgsw} Federal Reserve Board. \emph{Nominal Yield Curve, series SVENPY}. \href{https://www.federalreserve.gov/data/nominal-yield-curve.htm}{\textcolor{azul}{[enlace]}}
+\bibitem{nyfed} Federal Reserve Bank of New York. \emph{Secured Overnight Financing Rate}. \href{https://www.newyorkfed.org/markets/reference-rates/sofr}{\textcolor{azul}{[enlace]}}
+\bibitem{manualsp} Superintendencia de Pensiones (2026). \emph{Base de cartera de los fondos de pensiones. Manual de uso, enero de 2026}. \href{https://www.spensiones.cl/apps/bdp/index.php}{\textcolor{azul}{[enlace]}}
+\bibitem{compendiodos} Superintendencia de Pensiones. \emph{Compendio, Libro IV, Título VIII, Capítulo IV, letra H, formulario D-2.7}. \href{https://www.spensiones.cl/portal/compendio/596/w3-propertyvalue-3838.html}{\textcolor{azul}{[enlace]}}
+\bibitem{valoresp} Superintendencia de Pensiones. \emph{Valores de cuota, patrimonio y valores monetarios}. \href{https://www.spensiones.cl/apps/valoresCuotaFondo/vcfAFP.php?tf=E}{\textcolor{azul}{[enlace]}} y \href{https://www.spensiones.cl/apps/vMonetarios.php}{\textcolor{azul}{[enlace]}}.
+\bibitem{enunciado} Casassus, J. (2026). \emph{Efecto de los swaps de tasas extranjeras en los fondos de pensiones}. Enunciado del proyecto, EAE3301, Instituto de Economía UC, p.~1.
+\bibitem{cuadrosbde} Banco Central de Chile. \emph{Base de Datos Estadísticos}. Carteras agregadas de fondos de pensiones, cuadros \href{https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_DERYSPOT/MN_DERYSPOT/DER_RES_POS_02?id5=SI}{\textcolor{azul}{DER\_RES\_POS\_02}} y \href{https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_DERYSPOT/MN_DERYSPOT/DER_TAS_FP_STO_01?id5=SI}{\textcolor{azul}{DER\_TAS\_FP\_STO\_01}}. Descarga del 9 de noviembre de 2026.
+\bibitem{siid} Banco Central de Chile. \emph{SIID, Monitor Fondos de Pensiones}. Cuadros DER\_RES\_POS\_02 y DER\_TAS\_FP\_STO\_01, actualización de 23 de octubre de 2026. \href{https://www.siid.cl/fondos-de-pensiones}{\textcolor{azul}{[enlace]}}
+\bibitem{regimenanterior} Superintendencia de Pensiones (2026). \emph{Régimen de inversión vigente desde el 1 de abril de 2026}. \href{https://www.spensiones.cl/portal/institucional/594/w3-article-17004.html}{\textcolor{azul}{[enlace]}}
+\bibitem{regimenabril} Superintendencia de Pensiones (2026). \emph{Resolución Exenta 549 y régimen de inversión desde el 9 de abril de 2026}, sección II.2.5. \href{https://www.spensiones.cl/portal/institucional/594/w3-article-17025.html}{\textcolor{azul}{[enlace]}}
+\bibitem{ncg362} Superintendencia de Pensiones (9 de abril de 2026). \emph{Norma de Carácter General N.º 362}. \href{https://www.spensiones.cl/apps/GetFile.php?id=003&namefile=NCG-SP/NP0000362.pdf}{\textcolor{azul}{[enlace]}}
+\bibitem{comunicadosp} Superintendencia de Pensiones (9 de abril de 2026). \emph{Perfeccionamiento de la regulación aplicable a las operaciones con derivados}. \href{https://www.spensiones.cl/portal/institucional/594/w3-article-17012.html}{\textcolor{azul}{[enlace]}}
+\bibitem{spcnu} Hernández Fuentes, C. y Salvo Cifuentes, E. (2023). \emph{Tasa de Interés Técnica de Retiro Programado y Rentas Temporales y su efecto en el cálculo de las pensiones}. Nota Técnica 8, Superintendencia de Pensiones. \href{https://www.spensiones.cl/portal/institucional/594/articles-15569_recurso_1.pdf}{\textcolor{azul}{[enlace]}}
+\bibitem{fedmarzo2022} Federal Reserve Board (16 de marzo de 2022). \emph{Federal Reserve issues FOMC statement}. \href{https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm}{\textcolor{azul}{[enlace]}}
+\bibitem{fedcurvatasas} Federal Reserve Board. \emph{Yield Curve Models and Data}. \href{https://www.federalreserve.gov/data/yield-curve-models.htm}{\textcolor{azul}{[enlace]}}
+\end{thebibliography}
+
+\clearpage
+
+\pdfbookmark[0]{Apéndice A. Carteras observadas (pregunta 11)}{apendice-a}
+\section*{Apéndice A. Carteras observadas de la pregunta 11}
+La Tabla~\ref{tab:observadas} cubre todos los cierres de enero de 2024 a junio de 2026. Cada fila presenta USD vigentes en ese mes y año de madurez. En los tres primeros cierres hay cartera publicada sin contratos SOFR. El guion indica que no corresponde asignar año de madurez. Fuente. Elaboración propia con las carteras históricas de la SP descargadas el 9 de noviembre de 2026. \cite{manualsp}
+{\small\setlength{\tabcolsep}{6pt}\input{resultados/tablas/p11_tabla_observada.tex}}
+
+\clearpage
+\pdfbookmark[0]{Apéndice B. Extensión con el SIID (pregunta 12)}{apendice-b}
+\section*{Apéndice B. Extensión estimada de la pregunta 12}
+La Tabla~\ref{tab:extension} continúa la Tabla~\ref{tab:observadas} hasta septiembre de 2026. El origen de las filas del apéndice A es observado. Aquí cada fila lleva su origen estimado con el SIID y la cartera de junio. Los montos se redondean al dólar más cercano para presentación. El CSV consolidado conserva la precisión de los cálculos y explicita el origen para los 33 cierres. \cite{manualsp,siid}
+{\small\setlength{\tabcolsep}{4pt}\input{resultados/tablas/p12_extension_estimada.tex}}
+
+\end{document}
