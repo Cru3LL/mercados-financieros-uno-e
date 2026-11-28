@@ -1,0 +1,12 @@
+﻿serie,madurez,madurez_anios,unidad,fuente
+DGS1MO,1m,0.08333333333333333,porcentaje anual,https://fred.stlouisfed.org/series/DGS1MO
+DGS3MO,3m,0.25,porcentaje anual,https://fred.stlouisfed.org/series/DGS3MO
+DGS6MO,6m,0.5,porcentaje anual,https://fred.stlouisfed.org/series/DGS6MO
+DGS1,1y,1.0,porcentaje anual,https://fred.stlouisfed.org/series/DGS1
+DGS2,2y,2.0,porcentaje anual,https://fred.stlouisfed.org/series/DGS2
+DGS3,3y,3.0,porcentaje anual,https://fred.stlouisfed.org/series/DGS3
+DGS5,5y,5.0,porcentaje anual,https://fred.stlouisfed.org/series/DGS5
+DGS7,7y,7.0,porcentaje anual,https://fred.stlouisfed.org/series/DGS7
+DGS10,10y,10.0,porcentaje anual,https://fred.stlouisfed.org/series/DGS10
+DGS20,20y,20.0,porcentaje anual,https://fred.stlouisfed.org/series/DGS20
+DGS30,30y,30.0,porcentaje anual,https://fred.stlouisfed.org/series/DGS30

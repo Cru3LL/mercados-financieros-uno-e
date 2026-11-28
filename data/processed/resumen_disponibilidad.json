@@ -1,0 +1,58 @@
+{
+  "etapa": "1: obtención y preparación de datos",
+  "afp": "Uno",
+  "fondo": "E",
+  "digitos_verificadores": [
+    "6",
+    "K",
+    "K"
+  ],
+  "id": 6,
+  "cmt": {
+    "meses": 120,
+    "madureces": 11,
+    "observaciones": 1320,
+    "ruta_usada": "API FRED mediante fredapi",
+    "descarga_API_ejecutada": true
+  },
+  "svenpy": {
+    "curvas": 4,
+    "madureces": 30,
+    "fechas_observadas": [
+      "2023-12-29",
+      "2024-12-31",
+      "2025-12-31",
+      "2026-09-30"
+    ]
+  },
+  "fondo_uf_dolar": {
+    "cierres": 10,
+    "primero": "2025-12-31",
+    "ultimo": "2026-09-30",
+    "fuente_uf_dolar": "Valores monetarios, Superintendencia de Pensiones"
+  },
+  "siid": {
+    "meses": 36,
+    "unidad_original": "millones de USD",
+    "precision": "valores del Excel, sin redondear el HTML",
+    "convencion": "Compra variable SIID = venta fija; venta variable SIID = compra fija"
+  },
+  "carteras": {
+    "filas_SOFR_originales": 4759,
+    "registros_nocional_cero": 15,
+    "filas_swaps_observados_vigentes": 4744,
+    "meses_cartera": 30,
+    "primera_cartera": "2024-01-31",
+    "ultima_cartera_base": "2026-06-30",
+    "meses_sin_posiciones_SOFR": [
+      "2024-01",
+      "2024-02",
+      "2024-03"
+    ],
+    "meses_pendientes_extrapolacion": [
+      "2026-07",
+      "2026-08",
+      "2026-09"
+    ]
+  }
+}
